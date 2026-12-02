@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Reconnect Support</title>
+  <meta name="description" content="Help with Reconnect: contact, account, recording, export and deletion.">
+  <link rel="canonical" href="https://reconnectaichat.com/support">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --page: #FFFFFF;
+    --ink: #0B0B0C;
+    --ink-2: #6B6B72;
+    --font: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #000000;
+      --ink: #F4F4F6;
+      --ink-2: #9A9AA2;
+      color-scheme: dark;
+    }
+  }
+
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 18px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-block: 28px 24px;
+    padding-inline: clamp(20px, 5vw, 56px);
+    box-sizing: border-box;
+  }
+
+  /* The ring is ink: a 40 px circle with a 64% inner radius (7.2 px stroke). */
+  .mark {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    border: 7.2px solid var(--ink);
+    border-radius: 50%;
+  }
+  .home { display: inline-block; width: 40px; height: 40px; border-radius: 50%; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 48px;
+  }
+  .prose {
+    max-width: 34em;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .prose p { margin: 0; text-wrap: pretty; }
+  .prose p.lead { font-weight: 600; }
+
+  .cta {
+    margin-top: 40px;
+    align-self: flex-start;
+    position: relative;
+    display: inline-block;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    padding-bottom: 6px;
+  }
+  .cta::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--ink);
+    transition: transform 240ms cubic-bezier(.34,1.45,.64,1);
+    transform-origin: left center;
+  }
+  .cta:hover::after, .cta:focus-visible::after { transform: scaleY(1.6); }
+  .cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { .cta::after { transition: none; } }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 28px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  footer nav { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+  footer .company { flex-basis: 100%; margin: 0; }
+  footer a { color: inherit; text-decoration: none; }
+  footer a:hover, footer a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 520px) {
+    body { font-size: 17px; }
+    main { padding-block: 36px; justify-content: flex-start; }
+    .cta { margin-top: 32px; }
+  }
+
+  /* Policy and terms pages: the text is the live document, set in the site's own look. */
+  main.doc { justify-content: flex-start; }
+  .legal { max-width: 38em; }
+  .legal h1 { font-size: 30px; line-height: 1.2; font-weight: 600; margin: 0 0 6px; }
+  .legal h2 { font-size: 20px; line-height: 1.3; font-weight: 600; margin: 40px 0 12px; }
+  .legal p { margin: 0 0 14px; text-wrap: pretty; }
+  .legal .meta { color: var(--ink-2); font-size: 15px; }
+  .legal ul { margin: 0 0 14px; padding-left: 22px; }
+  .legal li { margin: 8px 0; text-wrap: pretty; }
+  .legal dl { margin: 0 0 14px; }
+  .legal dt { font-weight: 600; margin-top: 18px; }
+  .legal dd { margin: 4px 0 0; text-wrap: pretty; }
+  .legal a { color: var(--ink); text-underline-offset: 3px; }
+  .legal .closing { margin-top: 40px; color: var(--ink-2); font-size: 15px; }
+  @media (max-width: 520px) {
+    .legal h1 { font-size: 26px; }
+    .legal h2 { margin-top: 32px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a class="home" href="/" aria-label="Reconnect home"><span class="mark" aria-hidden="true"></span></a>
+  </header>
+
+  <main class="doc">
+    <article class="legal">
+      <h1>Reconnect Support</h1>
+      <p class="meta">Help with the Reconnect app for iPhone</p>
+      <p class="lede">Email <a href="mailto:xj@reconnectaichat.com">xj@reconnectaichat.com</a> with any question or problem. A person reads every message and replies by email.</p>
+      <p>In the app you can also send a report with the details we need: open Settings, then General, then Report a problem. You can add a screenshot; check it before sending, because it can show your content.</p>
+      <h2>Signing in</h2>
+      <p>Sign in with Apple, Google, Microsoft or your email address. With email, Reconnect sends a six-digit code that works for ten minutes. If the code does not arrive, check your spam folder and wait a minute before asking for another.</p>
+      <h2>Recording</h2>
+      <p>Tap the ring to start recording and tap again to stop. Recording runs only after you tap, keeps going when the phone locks, and shows on the Lock Screen while it runs. Let people know you are recording; some places require everyone's consent.</p>
+      <h2>Notes, actions and Talk</h2>
+      <p>After a recording, Reconnect writes notes and lists the actions people agreed. Ask your assistant anything about your conversations, out loud or in writing; it answers from what was said and shows you the line.</p>
+      <h2>Export your data</h2>
+      <p>Open Settings, then Conversations, then Export to save your conversations, notes and audio.</p>
+      <h2>Delete your account</h2>
+      <p>Open Settings, tap your name, then Delete account. You sign in once more to confirm. Your conversations, notes and audio are deleted, and stored files are removed within 24 hours. Export first if you want a copy. You can also ask us by email to delete your account.</p>
+      <h2>Privacy</h2>
+      <p>Read the <a href="/privacy">privacy policy</a> and the <a href="/terms">terms of service</a>. For data requests, email <a href="mailto:xj@reconnectaichat.com">xj@reconnectaichat.com</a>.</p>
+      <p class="closing">Reconnect is provided by RECONNECT.AI LTD, company number 17506546.</p>
+    </article>
+  </main>
+
+  <footer>
+    <p class="company">Reconnect is a product of RECONNECT.AI LTD, a company registered in England and Wales, company number 17506546. Registered office: 5 Bramfield Road, London, England, SW11 6RA.</p>
+    <span>Copyright © 2026 Reconnect</span>
+    <nav aria-label="Legal">
+      <a href="/privacy">Privacy policy</a>
+      <a href="/terms">Terms of service</a>
+      <a href="/support">Support</a>
+      <a href="mailto:hello@reconnectaichat.com">hello@reconnectaichat.com</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>

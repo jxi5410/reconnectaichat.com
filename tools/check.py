@@ -9,11 +9,15 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED_HOSTS = {"testflight.apple.com", "www.apple.com", "reconnectaichat.com", "www.linkedin.com"}
+# developers.google.com and ico.org.uk: the policy's Google Limited Use and complaint links.
+ALLOWED_HOSTS = {"testflight.apple.com", "www.apple.com", "reconnectaichat.com", "www.linkedin.com",
+                 "developers.google.com", "ico.org.uk"}
 ALLOWED_MAILTO = {"mailto:hello@reconnectaichat.com", "mailto:xj@reconnectaichat.com"}
 # The policy and terms are the live API documents; their canonical address and title are fixed.
 LEGAL_PAGES = {"privacy/index.html": ("https://reconnectaichat.com/privacy", "Reconnect Privacy Policy"),
-               "terms/index.html": ("https://reconnectaichat.com/terms", "Reconnect Terms of Service")}
+               "terms/index.html": ("https://reconnectaichat.com/terms", "Reconnect Terms of Service"),
+               # The App Store support URL (F11, 2 Dec 2026).
+               "support/index.html": ("https://reconnectaichat.com/support", "Reconnect Support")}
 DESCRIPTION = ("Reconnect is a personal assistant you talk to. It keeps every word of your conversations, "
                "knows what is coming up, and answers from what was actually said.")
 CJK = re.compile("[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\ufe30-\ufe4f\uff66-\uff9f"
