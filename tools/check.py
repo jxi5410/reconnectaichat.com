@@ -17,7 +17,11 @@ ALLOWED_MAILTO = {"mailto:hello@reconnectaichat.com", "mailto:xj@reconnectaichat
 LEGAL_PAGES = {"privacy/index.html": ("https://reconnectaichat.com/privacy", "Reconnect Privacy Policy"),
                "terms/index.html": ("https://reconnectaichat.com/terms", "Reconnect Terms of Service"),
                # The App Store support URL (F11, 2 Dec 2026).
-               "support/index.html": ("https://reconnectaichat.com/support", "Reconnect Support")}
+               "support/index.html": ("https://reconnectaichat.com/support", "Reconnect Support"),
+               # The founder and company page that startup programmes verify (7 Dec 2026).
+               "about/index.html": ("https://reconnectaichat.com/about", "About Reconnect")}
+# LinkedIn is allowed only for the founder's public profile.
+ALLOWED_PATHS = {"www.linkedin.com": {"/in/jiexi"}}
 DESCRIPTION = ("Reconnect is a personal assistant you talk to. It keeps every word of your conversations, "
                "knows what is coming up, and answers from what was actually said.")
 CJK = re.compile("[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\ufe30-\ufe4f\uff66-\uff9f"
@@ -129,6 +133,9 @@ def check_site(site):
             if url.scheme not in ("", "https") or url.hostname not in ALLOWED_HOSTS or url.username or url.password:
                 fail(path, f"external URL is not allowed: {value}")
                 return
+            if url.hostname in ALLOWED_PATHS and url.path.rstrip("/") not in ALLOWED_PATHS[url.hostname]:
+                fail(path, f"external URL is not allowed: {value}")
+                return
             if url.hostname != "reconnectaichat.com":
                 if resource:
                     fail(path, f"external resource request is forbidden: {value}")
@@ -182,7 +189,7 @@ def check_site(site):
 
     for path, doc in documents.items():
         hrefs = {attrs.get("href") for tag, attrs in doc.tags if tag == "a"}
-        for legal in ("/privacy", "/terms"):
+        for legal in ("/privacy", "/terms", "/about"):
             if legal not in hrefs:
                 fail(path, f"footer link to {legal} is missing.")
 

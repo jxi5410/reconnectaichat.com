@@ -35,6 +35,7 @@ live in `site/index.html`. The 16 October 2026 update (voice-first lead, one
 has one inline stylesheet; keep their shared styles identical. The ring is a 40 px
 circle in ink with a 64% inner radius (a 7.2 px border). There is no accent colour.
 
+- `docs/update-2026-12-07.md`: the quiet founder credit in the home footer and the `/about/` page.
 - `docs/update-2026-12-02.md`: the privacy policy and terms are generated from the app repository's server
   templates with `python3 tools/sync_legal.py <app repo>` (`--check` before every deploy); the support page.
 - `docs/update-2026-10-27.md`: the privacy policy and terms pages (`site/privacy/`, `site/terms/`), copied from

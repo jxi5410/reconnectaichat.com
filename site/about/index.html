@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>About Reconnect</title>
+  <meta name="description" content="About Reconnect and RECONNECT.AI LTD, the company that makes it.">
+  <link rel="canonical" href="https://reconnectaichat.com/about">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --page: #FFFFFF;
+    --ink: #0B0B0C;
+    --ink-2: #6B6B72;
+    --font: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #000000;
+      --ink: #F4F4F6;
+      --ink-2: #9A9AA2;
+      color-scheme: dark;
+    }
+  }
+
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 18px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-block: 28px 24px;
+    padding-inline: clamp(20px, 5vw, 56px);
+    box-sizing: border-box;
+  }
+
+  /* The ring is ink: a 40 px circle with a 64% inner radius (7.2 px stroke). */
+  .mark {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    border: 7.2px solid var(--ink);
+    border-radius: 50%;
+  }
+  .home { display: inline-block; width: 40px; height: 40px; border-radius: 50%; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 48px;
+  }
+  .prose {
+    max-width: 34em;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .prose p { margin: 0; text-wrap: pretty; }
+  .prose p.lead { font-weight: 600; }
+
+  .cta {
+    margin-top: 40px;
+    align-self: flex-start;
+    position: relative;
+    display: inline-block;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    padding-bottom: 6px;
+  }
+  .cta::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--ink);
+    transition: transform 240ms cubic-bezier(.34,1.45,.64,1);
+    transform-origin: left center;
+  }
+  .cta:hover::after, .cta:focus-visible::after { transform: scaleY(1.6); }
+  .cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { .cta::after { transition: none; } }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 28px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  footer nav { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+  footer .company { flex-basis: 100%; margin: 0; }
+  footer a { color: inherit; text-decoration: none; }
+  footer a:hover, footer a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 520px) {
+    body { font-size: 17px; }
+    main { padding-block: 36px; justify-content: flex-start; }
+    .cta { margin-top: 32px; }
+  }
+
+  /* Policy and terms pages: the text is the live document, set in the site's own look. */
+  main.doc { justify-content: flex-start; }
+  .legal { max-width: 38em; }
+  .legal h1 { font-size: 30px; line-height: 1.2; font-weight: 600; margin: 0 0 6px; }
+  .legal h2 { font-size: 20px; line-height: 1.3; font-weight: 600; margin: 40px 0 12px; }
+  .legal p { margin: 0 0 14px; text-wrap: pretty; }
+  .legal .meta { color: var(--ink-2); font-size: 15px; }
+  .legal ul { margin: 0 0 14px; padding-left: 22px; }
+  .legal li { margin: 8px 0; text-wrap: pretty; }
+  .legal dl { margin: 0 0 14px; }
+  .legal dt { font-weight: 600; margin-top: 18px; }
+  .legal dd { margin: 4px 0 0; text-wrap: pretty; }
+  .legal a { color: var(--ink); text-underline-offset: 3px; }
+  .legal .closing { margin-top: 40px; color: var(--ink-2); font-size: 15px; }
+  @media (max-width: 520px) {
+    .legal h1 { font-size: 26px; }
+    .legal h2 { margin-top: 32px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a class="home" href="/" aria-label="Reconnect home"><span class="mark" aria-hidden="true"></span></a>
+  </header>
+
+  <main class="doc">
+    <article class="legal">
+      <h1>About Reconnect</h1>
+      <p class="lede">Reconnect is a personal assistant you talk to.</p>
+      <p>Founder: <a href="https://www.linkedin.com/in/jiexi">Jie Xi</a></p>
+      <h2>Company</h2>
+      <p>Reconnect is a product of RECONNECT.AI LTD, a company registered in England and Wales, company number 17506546. Registered office: 5 Bramfield Road, London, England, SW11 6RA.</p>
+      <h2>Contact</h2>
+      <p>Email <a href="mailto:hello@reconnectaichat.com">hello@reconnectaichat.com</a>.</p>
+    </article>
+  </main>
+
+  <footer>
+    <p class="company">Reconnect is a product of RECONNECT.AI LTD, a company registered in England and Wales, company number 17506546. Registered office: 5 Bramfield Road, London, England, SW11 6RA.</p>
+    <span>Copyright © 2026 Reconnect</span>
+    <nav aria-label="Legal">
+      <a href="/privacy">Privacy policy</a>
+      <a href="/terms">Terms of service</a>
+      <a href="/support">Support</a>
+      <a href="/about">About</a>
+      <a href="mailto:hello@reconnectaichat.com">hello@reconnectaichat.com</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>
