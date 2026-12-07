@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from check import ROOT, check_site
+from check import APP_STORE_URL, ROOT, check_site
 
 
 class GateTests(unittest.TestCase):
@@ -18,7 +18,7 @@ class GateTests(unittest.TestCase):
         self.site = Path(self.temp.name) / "site"
         shutil.copytree(ROOT / "site", self.site)
         self.index = self.site / "index.html"
-        self.original = self.index.read_text().replace("/join/PENDING", "/join/Example1")
+        self.original = self.index.read_text()
         self.index.write_text(self.original)
 
     def test_actual_site_passes(self):
@@ -36,14 +36,14 @@ class GateTests(unittest.TestCase):
             ('<a href="java&#x09;script:alert(1)">Link</a>', "javascript:"),
             ('<a href="https://example.com/">Link</a>', "external URL"),
             ('<a href="//example.com/">Link</a>', "external URL"),
-            ('<meta content="https://testflight.apple.com.evil.test/">', "external URL"),
-            ('<meta content="https://testflight.apple.com@evil.test/">', "external URL"),
+            ('<meta content="https://apps.apple.com.evil.test/">', "external URL"),
+            ('<meta content="https://apps.apple.com@evil.test/">', "external URL"),
             ('<img src="/assets/og.png">', "missing alt"),
             ('<img alt="Ring" src="/missing.png">', "does not resolve"),
             ('<a href="/missing/">Link</a>', "does not resolve"),
             ('<a href="#missing">Link</a>', "fragment does not resolve"),
             ('<img alt="Ring" src="/%2e%2e/secret.png">', "leaves site"),
-            ('<img alt="Ring" src="https://testflight.apple.com/icon.png">', "external resource"),
+            ('<img alt="Ring" src="https://apps.apple.com/gb/app/reconnect-conversational-ai/id6801154345">', "external resource"),
             ('<img alt="Ring" srcset="https://example.com/ring.png 2x">', "external URL"),
             ('<style>@import "https://example.com/site.css";</style>', "CSS imports"),
             ('<style>body { background:url(https://example.com/a.png) }</style>', "external URL"),
@@ -103,6 +103,8 @@ class GateTests(unittest.TestCase):
             ('<a href="https://konggu-api-production.up.railway.app/privacy">Old</a>', "external URL"),
             ('<a href="https://apple.com/">Apple</a>', "external URL"),
             ('<a href="https://www.linkedin.com/in/someone-else">Profile</a>', "external URL"),
+            ('<a href="https://apps.apple.com/gb/app/other/id1">Other app</a>', "external URL"),
+            ('<a href="https://testflight.apple.com/join/Example1">Beta</a>', "external URL"),
             ('<a href="mailto:jie@reconnectaichat.com">Mail</a>', "mailto"),
         ]:
             with self.subTest(reason=reason, addition=addition):
@@ -117,6 +119,10 @@ class GateTests(unittest.TestCase):
         self.assertIn("company number 17506546", about)
         self.assertIn('href="https://www.linkedin.com/in/jiexi"', self.original)
         self.assertNotIn('class="founder"', self.original)
+
+    def test_home_links_to_the_app_store(self):
+        self.assertIn(f'<a class="cta" href="{APP_STORE_URL}">Get Reconnect on the App Store</a>', self.original)
+        self.assertNotRegex(self.original.lower(), r"\bbeta\b|testflight")
 
     def test_draft_markers_are_whole_words(self):
         page = self.site / "privacy/index.html"

@@ -10,7 +10,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 # developers.google.com and ico.org.uk: the policy's Google Limited Use and complaint links.
-ALLOWED_HOSTS = {"testflight.apple.com", "www.apple.com", "reconnectaichat.com", "www.linkedin.com",
+ALLOWED_HOSTS = {"apps.apple.com", "www.apple.com", "reconnectaichat.com", "www.linkedin.com",
                  "developers.google.com", "ico.org.uk"}
 ALLOWED_MAILTO = {"mailto:hello@reconnectaichat.com", "mailto:xj@reconnectaichat.com"}
 # The policy and terms are the live API documents; their canonical address and title are fixed.
@@ -20,8 +20,10 @@ LEGAL_PAGES = {"privacy/index.html": ("https://reconnectaichat.com/privacy", "Re
                "support/index.html": ("https://reconnectaichat.com/support", "Reconnect Support"),
                # The founder and company page that startup programmes verify (7 Dec 2026).
                "about/index.html": ("https://reconnectaichat.com/about", "About Reconnect")}
-# LinkedIn is allowed only for the founder's public profile.
-ALLOWED_PATHS = {"www.linkedin.com": {"/in/jiexi"}}
+# LinkedIn is allowed only for the founder's public profile; the App Store only for Reconnect's listing
+# (live since 4 Dec 2026).
+APP_STORE_URL = "https://apps.apple.com/gb/app/reconnect-conversational-ai/id6801154345"
+ALLOWED_PATHS = {"www.linkedin.com": {"/in/jiexi"}, "apps.apple.com": {urlsplit(APP_STORE_URL).path}}
 DESCRIPTION = ("Reconnect is a personal assistant you talk to. It keeps every word of your conversations, "
                "knows what is coming up, and answers from what was actually said.")
 CJK = re.compile("[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\ufe30-\ufe4f\uff66-\uff9f"
