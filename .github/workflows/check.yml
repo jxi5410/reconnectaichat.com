@@ -15,5 +15,5 @@ jobs:
       - name: Deployment gate
         run: python3 tools/check.py
       - name: Gate tests
-        run: python3 tools/test_check.py
+        run: python3 test_check.py
         working-directory: tools
