@@ -66,14 +66,15 @@ class GateTests(unittest.TestCase):
                     self.assertTrue(any("head" in failure for failure in check_site(self.site)))
 
     def test_legal_pages_are_required_and_linked(self):
-        for page in ("privacy", "terms"):
+        for page in ("privacy", "terms", "about"):
             with self.subTest(page=page):
                 shutil.rmtree(self.site)
                 shutil.copytree(ROOT / "site", self.site)
                 (self.site / page / "index.html").unlink()
                 self.assertTrue(any("required file" in failure for failure in check_site(self.site)))
-        for page in ("index.html", "404.html", "privacy/index.html", "terms/index.html"):
-            for link in ("/privacy", "/terms"):
+        for page in ("index.html", "404.html", "privacy/index.html", "terms/index.html", "support/index.html",
+                     "about/index.html"):
+            for link in ("/privacy", "/terms", "/about"):
                 with self.subTest(page=page, link=link):
                     shutil.rmtree(self.site)
                     shutil.copytree(ROOT / "site", self.site)
@@ -101,6 +102,7 @@ class GateTests(unittest.TestCase):
         for addition, reason in [
             ('<a href="https://konggu-api-production.up.railway.app/privacy">Old</a>', "external URL"),
             ('<a href="https://apple.com/">Apple</a>', "external URL"),
+            ('<a href="https://www.linkedin.com/in/someone-else">Profile</a>', "external URL"),
             ('<a href="mailto:jie@reconnectaichat.com">Mail</a>', "mailto"),
         ]:
             with self.subTest(reason=reason, addition=addition):
@@ -108,6 +110,13 @@ class GateTests(unittest.TestCase):
                 self.assertTrue(any(reason in failure for failure in check_site(self.site)))
         page.write_text(original.replace("</body>", '<a href="mailto:xj@reconnectaichat.com">Mail</a></body>'))
         self.assertEqual(check_site(self.site), [])
+
+    def test_about_page_names_the_founder(self):
+        about = (self.site / "about/index.html").read_text()
+        self.assertIn('Founder: <a href="https://www.linkedin.com/in/jiexi">Jie Xi</a>', about)
+        self.assertIn("company number 17506546", about)
+        self.assertIn('href="https://www.linkedin.com/in/jiexi"', self.original)
+        self.assertNotIn('class="founder"', self.original)
 
     def test_draft_markers_are_whole_words(self):
         page = self.site / "privacy/index.html"
