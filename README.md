@@ -22,8 +22,7 @@ python3 tools/test_check.py
 ```
 
 The gate uses Python's standard library, prints one line per failure, and exits 1
-if anything fails. Success is silent. The intentional TestFlight placeholder in
-`site/index.html` is currently its only failure and blocks the Pages deploy job.
+if anything fails. Success is silent; any failure blocks the Pages deploy job.
 The test suite exercises the gate on temporary copies in ignored `.local/`.
 
 ## Copy and styles
@@ -35,7 +34,8 @@ live in `site/index.html`. The 16 October 2026 update (voice-first lead, one
 has one inline stylesheet; keep their shared styles identical. The ring is a 40 px
 circle in ink with a 64% inner radius (a 7.2 px border). There is no accent colour.
 
-- `docs/update-2026-12-07.md`: the quiet founder credit in the home footer and the `/about/` page.
+- `docs/update-2026-12-07.md`: the quiet founder credit in the home footer and the `/about/` page; the App
+  Store call to action.
 - `docs/update-2026-12-02.md`: the privacy policy and terms are generated from the app repository's server
   templates with `python3 tools/sync_legal.py <app repo>` (`--check` before every deploy); the support page.
 - `docs/update-2026-10-27.md`: the privacy policy and terms pages (`site/privacy/`, `site/terms/`), copied from
@@ -64,8 +64,8 @@ ring-and-wordmark lockup in `tools/brand-masters/lockup-tight.png` in ink.
 deploying it on a push to `main`, or a manual workflow dispatch. The deploy job
 depends on the gate and uses the `github-pages` environment.
 
-Before go-live, Claude replaces the single TestFlight placeholder in
-`site/index.html` with the owner's real public join URL and reruns the gate.
+The home page's call to action links to the App Store listing (live since 4 December 2026);
+the gate allows `apps.apple.com` only for that listing's path.
 Repository visibility, Pages enablement, custom-domain settings, DNS, and HTTPS
 are separate owner/Claude go-live work. This work order does not change them.
 There is no `CNAME` file.
