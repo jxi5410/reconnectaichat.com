@@ -86,29 +86,12 @@
   .prose p { margin: 0; text-wrap: pretty; }
   .prose p.lead { font-weight: 600; }
 
-  .cta {
-    margin-top: 40px;
-    align-self: flex-start;
-    position: relative;
-    display: inline-block;
-    color: var(--ink);
-    font-weight: 600;
-    text-decoration: none;
-    padding-bottom: 6px;
+  /* Reconnect is off sale on the App Store until a bigger update ships (18 Dec 2026). */
+  .soon {
+    margin: 40px 0 0;
+    font-size: 14px;
+    color: var(--ink-2);
   }
-  .cta::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: 5px;
-    border-radius: 3px;
-    background: var(--ink);
-    transition: transform 240ms cubic-bezier(.34,1.45,.64,1);
-    transform-origin: left center;
-  }
-  .cta:hover::after, .cta:focus-visible::after { transform: scaleY(1.6); }
-  .cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
-  @media (prefers-reduced-motion: reduce) { .cta::after { transition: none; } }
 
   footer {
     display: flex;
@@ -126,7 +109,7 @@
   @media (max-width: 520px) {
     body { font-size: 17px; }
     main { padding-block: 36px; justify-content: flex-start; }
-    .cta { margin-top: 32px; }
+    .soon { margin-top: 32px; }
   }
 </style>
 </head>
@@ -144,7 +127,7 @@
       <p>Then just ask, out loud or in writing. What did we agree on pricing? What do I owe people this week? It answers from what was actually said and shows you the line. Your history never expires.</p>
       <p>Coming next: it speaks first. Before a meeting, it offers to walk you through what matters, out loud, in your own language.</p>
     </div>
-    <a class="cta" href="https://apps.apple.com/gb/app/reconnect-conversational-ai/id6801154345">Get Reconnect on the App Store</a>
+    <p class="soon">Back on the App Store soon</p>
   </main>
 
   <footer>

@@ -120,8 +120,10 @@ class GateTests(unittest.TestCase):
         self.assertIn('href="https://www.linkedin.com/in/jiexi"', self.original)
         self.assertNotIn('class="founder"', self.original)
 
-    def test_home_links_to_the_app_store(self):
-        self.assertIn(f'<a class="cta" href="{APP_STORE_URL}">Get Reconnect on the App Store</a>', self.original)
+    def test_home_says_the_app_is_back_soon(self):
+        # Off sale on the App Store since 18 Dec 2026: a quiet line, no link.
+        self.assertIn('<p class="soon">Back on the App Store soon</p>', self.original)
+        self.assertNotIn(APP_STORE_URL, self.original)
         self.assertNotRegex(self.original.lower(), r"\bbeta\b|testflight")
 
     def test_draft_markers_are_whole_words(self):
