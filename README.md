@@ -64,8 +64,9 @@ ring-and-wordmark lockup in `tools/brand-masters/lockup-tight.png` in ink.
 deploying it on a push to `main`, or a manual workflow dispatch. The deploy job
 depends on the gate and uses the `github-pages` environment.
 
-The home page's call to action links to the App Store listing (live since 4 December 2026);
-the gate allows `apps.apple.com` only for that listing's path.
+The App Store listing (live since 4 December 2026) was taken off sale on 18 December 2026 until a
+bigger update ships; the home page shows "Back on the App Store soon" instead of a link. The gate
+still allows `apps.apple.com` only for that listing's path, so the link can be restored.
 Repository visibility, Pages enablement, custom-domain settings, DNS, and HTTPS
 are separate owner/Claude go-live work. This work order does not change them.
 There is no `CNAME` file.
