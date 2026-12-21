@@ -24,8 +24,8 @@ LEGAL_PAGES = {"privacy/index.html": ("https://reconnectaichat.com/privacy", "Re
 # (live since 4 Dec 2026).
 APP_STORE_URL = "https://apps.apple.com/gb/app/reconnect-conversational-ai/id6801154345"
 ALLOWED_PATHS = {"www.linkedin.com": {"/in/jiexi"}, "apps.apple.com": {urlsplit(APP_STORE_URL).path}}
-DESCRIPTION = ("Reconnect is a personal assistant you talk to. It keeps every word of your conversations, "
-               "knows what is coming up, and answers from what was actually said.")
+DESCRIPTION = ("Reconnect watches quietly across your calendars, meeting notes and spoken thoughts, "
+               "stepping in when commitments go cold, calendars clash or your week shifts.")
 CJK = re.compile("[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\ufe30-\ufe4f\uff66-\uff9f"
                  "\U0001b000-\U0001b2ff\U00020000-\U000323af]")
 URL = re.compile(r"(?:[a-z][a-z0-9+.-]*:)?//[^\s\"'<>]+", re.I)
@@ -233,6 +233,7 @@ def check_site(site):
             ("meta", {"property": "og:image:height", "content": "630"}),
             ("meta", {"property": "og:image:alt", "content": "The Reconnect ring and wordmark"}),
             ("meta", {"name": "twitter:card", "content": "summary_large_image"}),
+            ("meta", {"name": "twitter:description", "content": DESCRIPTION}),
             ("meta", {"name": "theme-color", "content": "#FFFFFF", "media": "(prefers-color-scheme: light)"}),
             ("meta", {"name": "theme-color", "content": "#000000", "media": "(prefers-color-scheme: dark)"}),
             ("link", {"rel": "apple-touch-icon", "href": "/assets/apple-touch-icon.png"}),
