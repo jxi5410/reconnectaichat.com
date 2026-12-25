@@ -76,7 +76,7 @@ def check_site(site):
         if line not in failures:
             failures.append(line)
 
-    required = ["index.html", "404.html", *LEGAL_PAGES, "robots.txt", "sitemap.xml", "assets/favicon-32.png",
+    required = ["index.html", "404.html", *LEGAL_PAGES, "robots.txt", "sitemap.xml", "assets/favicon.svg", "assets/favicon-32.png",
                 "assets/favicon-192.png", "assets/favicon-512.png", "assets/apple-touch-icon.png", "assets/og.png"]
     for name in required:
         if not (site / name).is_file():
@@ -237,6 +237,7 @@ def check_site(site):
             ("meta", {"name": "theme-color", "content": "#FFFFFF", "media": "(prefers-color-scheme: light)"}),
             ("meta", {"name": "theme-color", "content": "#000000", "media": "(prefers-color-scheme: dark)"}),
             ("link", {"rel": "apple-touch-icon", "href": "/assets/apple-touch-icon.png"}),
+            ("link", {"rel": "icon", "type": "image/svg+xml", "href": "/assets/favicon.svg"}),
             ("meta", {"name": "viewport", "content": "width=device-width, initial-scale=1"}),
             ("meta", {"charset": "utf-8"}),
             # Search Console ownership; removing it ends the domain verification Google OAuth relies on.

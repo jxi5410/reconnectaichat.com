@@ -31,9 +31,12 @@ The page copy (four paragraphs, the iPhone call to action), metadata, and footer
 live in `site/index.html`. The 16 October 2026 update (voice-first lead, one
 "coming next" line, black and white) is recorded in `docs/update-2026-10-16.md`.
 `site/404.html` contains the missing-address message and home link. Each document
-has one inline stylesheet; keep their shared styles identical. The ring is a 40 px
-circle in ink with a 64% inner radius (a 7.2 px border). There is no accent colour.
+has one inline stylesheet; keep their shared styles identical. Since 25 December 2026 the
+header on the home, 404, about and support pages is the Two-way ring (an ink arc and a green
+arc, inline SVG, 40 px) beside the name. The privacy policy and terms pages still carry the
+earlier plain ring; see `docs/update-2026-12-25.md`.
 
+- `docs/update-2026-12-25.md`: the Two-way ring logo, the name in the header, new icons and share image.
 - `docs/update-2026-12-07.md`: the quiet founder credit in the home footer and the `/about/` page; the App
   Store call to action.
 - `docs/update-2026-12-02.md`: the privacy policy and terms are generated from the app repository's server
@@ -49,14 +52,18 @@ circle in ink with a 64% inner radius (a 7.2 px border). There is no accent colo
 
 ## Regenerate assets
 
-With Python 3 and Pillow available:
+The images in `site/assets/` are written by the app repository's icon script, which holds the
+ring's geometry (macOS, Xcode command line tools):
 
 ```sh
-python3 tools/make_assets.py
+cd /path/to/Reconnect.AI
+swift tools/brand/twoway_icon.swift --site /path/to/reconnectaichat.com
 ```
 
-The four icons are drawn as an ink ring on white. The share image paints the
-ring-and-wordmark lockup in `tools/brand-masters/lockup-tight.png` in ink.
+It writes the three tab icons, `favicon.svg`, the touch icon and the share image. The share
+image keeps the wordmark's letter shapes from `tools/brand-masters/lockup-tight.png` and draws
+the ring beside them. At 32 px and under the ring's two cuts are drawn 1.7 times wider so they
+stay open.
 
 ## Delivery
 

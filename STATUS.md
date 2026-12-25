@@ -18,8 +18,9 @@ stack, 40 px static CSS ring, gradient CTA underline, legal links, and email.
 `index.html` is 8,266 bytes, below 12 KB. There are no deployed scripts, web fonts,
 analytics, or external resource requests. Only link activation can leave the site.
 
-`tools/make_assets.py` regenerates all assets using Pillow and the committed
-masters; their app-repository source and commit are in `tools/brand-masters/SOURCE.md`.
+Since 25 December 2026 the assets are written by the app repository's
+`tools/brand/twoway_icon.swift --site <this repo>` (see `docs/update-2026-12-25.md`); the
+earlier `tools/make_assets.py` is removed. `tools/brand-masters/SOURCE.md` records the masters.
 `tools/check.py` is the offline deployment gate. The Pages workflow deploys only
 `site/` after that gate passes. README documents local preview, assets, and checks.
 
