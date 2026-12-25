@@ -1,3 +1,7 @@
 .local/
 __pycache__/
 .DS_Store
+# Local Wrangler state and credentials must never be committed.
+.wrangler/
+.env
+*.env
