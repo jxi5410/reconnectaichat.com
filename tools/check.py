@@ -25,7 +25,7 @@ LEGAL_PAGES = {"privacy/index.html": ("https://reconnectaichat.com/privacy", "Re
 APP_STORE_URL = "https://apps.apple.com/gb/app/reconnect-conversational-ai/id6801154345"
 ALLOWED_PATHS = {"www.linkedin.com": {"/in/jiexi"}, "apps.apple.com": {urlsplit(APP_STORE_URL).path}}
 DESCRIPTION = ("Reconnect watches quietly across your calendars, meeting notes and spoken thoughts, "
-               "stepping in when promises go cold, calendars clash or your week shifts.")
+               "stepping in when follow-ups go cold, calendars clash or your week shifts.")
 CJK = re.compile("[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\ufe30-\ufe4f\uff66-\uff9f"
                  "\U0001b000-\U0001b2ff\U00020000-\U000323af]")
 URL = re.compile(r"(?:[a-z][a-z0-9+.-]*:)?//[^\s\"'<>]+", re.I)
