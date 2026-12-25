@@ -32,9 +32,8 @@ live in `site/index.html`. The 16 October 2026 update (voice-first lead, one
 "coming next" line, black and white) is recorded in `docs/update-2026-10-16.md`.
 `site/404.html` contains the missing-address message and home link. Each document
 has one inline stylesheet; keep their shared styles identical. Since 25 December 2026 the
-header on the home, 404, about and support pages is the Two-way ring (an ink arc and a green
-arc, inline SVG, 40 px) beside the name. The privacy policy and terms pages still carry the
-earlier plain ring; see `docs/update-2026-12-25.md`.
+header on every page (home, 404, about, support, privacy policy and terms) is the Two-way ring
+(an ink arc and a green arc, inline SVG, 40 px) beside the name; see `docs/update-2026-12-25.md`.
 
 - `docs/update-2026-12-25.md`: the Two-way ring logo, the name in the header, new icons and share image.
 - `docs/update-2026-12-07.md`: the quiet founder credit in the home footer and the `/about/` page; the App
