@@ -7,6 +7,7 @@
   <link rel="canonical" href="https://reconnectaichat.com/support">
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png">
@@ -17,6 +18,7 @@
     --page: #FFFFFF;
     --ink: #0B0B0C;
     --ink-2: #6B6B72;
+    --go: #12754A;
     --font: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
@@ -24,6 +26,7 @@
       --page: #000000;
       --ink: #F4F4F6;
       --ink-2: #9A9AA2;
+      --go: #45D48B;
       color-scheme: dark;
     }
   }
@@ -48,16 +51,21 @@
     box-sizing: border-box;
   }
 
-  /* The ring is ink: a 40 px circle with a 64% inner radius (7.2 px stroke). */
-  .mark {
-    display: inline-block;
-    box-sizing: border-box;
-    width: 40px;
-    height: 40px;
-    border: 7.2px solid var(--ink);
-    border-radius: 50%;
+  /* The Two-way ring: an ink arc and a green arc (golden ratio), 40 px, beside the name. */
+  .mark { display: block; width: 40px; height: 40px; flex: none; }
+  .mark-ink { fill: var(--ink); }
+  .mark-go { fill: var(--go); }
+  .home {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    border-radius: 6px;
   }
-  .home { display: inline-block; width: 40px; height: 40px; border-radius: 50%; }
   a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
   main {
@@ -142,7 +150,7 @@
 <body>
 <div class="page">
   <header>
-    <a class="home" href="/" aria-label="Reconnect home"><span class="mark" aria-hidden="true"></span></a>
+    <a class="home" href="/" aria-label="Reconnect home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path class="mark-ink" d="M94.4160,72.9613A50,50 0 1 1 27.0387,5.5840L32.8955,18.8923A35.5,35.5 0 1 0 81.1077,67.1045Z"/><path class="mark-go" d="M32.7592,3.0665A50,50 0 0 1 96.9335,67.2408L83.6252,61.3839A35.5,35.5 0 0 0 38.6161,16.3748Z"/></svg><span>Reconnect</span></a>
   </header>
 
   <main class="doc">
