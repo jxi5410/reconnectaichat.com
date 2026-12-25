@@ -3,13 +3,14 @@
 #
 #   bash tools/deploy_pages.sh --dry-run                 # local gates + wrangler availability, no credentials
 #   bash tools/deploy_pages.sh                           # gates, then wrangler pages deploy
-#   bash tools/deploy_pages.sh --app-repo <path>         # check legal pages against that worktree
-#   bash tools/deploy_pages.sh --skip-legal              # standalone run without the app repository
+#   bash tools/deploy_pages.sh --app-repo <path>         # legal check against that worktree's templates
+#   bash tools/deploy_pages.sh --app-ref origin/main     # legal check against raw templates at a ref
+#   bash tools/deploy_pages.sh --skip-legal              # no legal check
 #
 # Credentials: ~/.config/reconnect/cloudflare-pages.env (mode 600) with CLOUDFLARE_API_TOKEN and
 # CLOUDFLARE_ACCOUNT_ID. Token values are never printed. Project: CF_PAGES_PROJECT (default loopedup).
-# Legal check: by default the templates on origin/main of APP_REPO_DIR
-# (default /Users/jiexi/Reconnect/Reconnect.AI); with --app-repo, that worktree's files as they are.
+# Legal check: by default the live https://api.reconnectaichat.com/privacy and /terms (which carry
+# runtime flag lines); --app-repo / --app-ref use raw templates (APP_REPO_DIR default Reconnect.AI).
 # This script never touches GitHub Pages, reconnectaichat.com DNS or site/CNAME.
 set -euo pipefail
 
@@ -17,12 +18,12 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ENV_FILE="${CF_PAGES_ENV_FILE:-$HOME/.config/reconnect/cloudflare-pages.env}"
 CF_PAGES_PROJECT="${CF_PAGES_PROJECT:-loopedup}"
 APP_REPO_DIR="${APP_REPO_DIR:-/Users/jiexi/Reconnect/Reconnect.AI}"
-APP_REF="origin/main"
+APP_REF=""
 DRY_RUN=0
 SKIP_LEGAL=0
 APP_WORKTREE=""
 
-usage() { sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; }
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -30,6 +31,8 @@ while [ $# -gt 0 ]; do
     --skip-legal) SKIP_LEGAL=1 ;;
     --app-repo) [ $# -ge 2 ] || { echo "error: --app-repo needs a path" >&2; exit 2; }; APP_WORKTREE="$2"; shift ;;
     --app-repo=*) APP_WORKTREE="${1#--app-repo=}" ;;
+    --app-ref) [ $# -ge 2 ] || { echo "error: --app-ref needs a git ref" >&2; exit 2; }; APP_REF="$2"; shift ;;
+    --app-ref=*) APP_REF="${1#--app-ref=}" ;;
     -h|--help) usage; exit 0 ;;
     *) echo "error: unknown argument: $1" >&2; usage >&2; exit 2 ;;
   esac
@@ -48,31 +51,35 @@ step "python3 tools/check.py"
 python3 tools/check.py || die "site gate failed; nothing deployed"
 echo "    passed"
 
-# 2. Legal pages match the app repository's server templates.
+# 2. Legal pages match what production serves.
+#    Default: the live API pages (they include runtime flag lines such as RADAR_EMAIL_READING).
+#    --app-repo <path>: that worktree's raw templates via sync_legal.py.
+#    --app-ref <ref>: the raw templates at <ref> of APP_REPO_DIR (e.g. origin/main).
 LEGAL_TEMPLATES=(server/app/templates/privacy/en.html server/app/templates/terms/en.html)
 if [ "$SKIP_LEGAL" -eq 1 ]; then
-  step "legal sync check skipped (--skip-legal)"
+  step "legal check skipped (--skip-legal)"
 elif [ -n "$APP_WORKTREE" ]; then
   [ -d "$APP_WORKTREE" ] || die "--app-repo path not found: $APP_WORKTREE"
-  step "python3 tools/sync_legal.py $APP_WORKTREE --check (worktree files)"
+  step "python3 tools/sync_legal.py $APP_WORKTREE --check (worktree templates)"
   python3 tools/sync_legal.py "$APP_WORKTREE" --check || die "legal pages differ from $APP_WORKTREE; nothing deployed"
   echo "    passed"
-elif [ -d "$APP_REPO_DIR/.git" ] || [ -f "$APP_REPO_DIR/.git" ]; then
-  # Read the templates from origin/main without touching the app checkout's working tree.
-  SNAP_PARENT="$ROOT/.local"
-  mkdir -p "$SNAP_PARENT"
-  SNAP="$(mktemp -d "$SNAP_PARENT/legal-snapshot.XXXXXX")"
+elif [ -n "$APP_REF" ]; then
+  # Read the templates at APP_REF without touching the app checkout's working tree.
+  mkdir -p "$ROOT/.local"
+  SNAP="$(mktemp -d "$ROOT/.local/legal-snapshot.XXXXXX")"
   trap 'rm -rf "$SNAP"' EXIT
   SHA="$(git -C "$APP_REPO_DIR" rev-parse --short "$APP_REF" 2>/dev/null)" || die "cannot resolve $APP_REF in $APP_REPO_DIR"
   for path in "${LEGAL_TEMPLATES[@]}"; do
     mkdir -p "$SNAP/$(dirname "$path")"
     git -C "$APP_REPO_DIR" show "$APP_REF:$path" > "$SNAP/$path" || die "cannot read $APP_REF:$path"
   done
-  step "python3 tools/sync_legal.py <$APP_REPO_DIR @ $APP_REF $SHA> --check"
-  python3 tools/sync_legal.py "$SNAP" --check || die "legal pages differ from $APP_REF; nothing deployed (the API adds flag-gated lines, e.g. RADAR_EMAIL_READING, that the raw template lacks; resolve with the owner, or pass --skip-legal knowingly)"
+  step "python3 tools/sync_legal.py <$APP_REPO_DIR @ $APP_REF $SHA> --check (raw templates)"
+  python3 tools/sync_legal.py "$SNAP" --check || die "legal pages differ from $APP_REF raw templates; nothing deployed (the live API adds flag-gated lines the raw templates lack; the default live check accounts for them)"
   echo "    passed"
 else
-  step "legal sync check skipped: app repository not found at $APP_REPO_DIR (set APP_REPO_DIR or pass --app-repo)"
+  step "python3 tools/check_legal_live.py (live https://api.reconnectaichat.com/privacy and /terms)"
+  python3 tools/check_legal_live.py || die "legal pages differ from the live API pages; nothing deployed"
+  echo "    passed"
 fi
 
 # 3. Wrangler availability (no credentials needed).
