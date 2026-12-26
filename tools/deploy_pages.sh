@@ -130,6 +130,6 @@ curl -sS -o /dev/null -w '%{http_code} %{url_effective}\n' https://loopedup.app/
 curl -sS -o /dev/null -w '%{http_code} %{url_effective}\n' https://loopedup.app/terms/
 curl -sS -o /dev/null -w '%{http_code} %{url_effective}\n' https://loopedup.app/support/
 curl -sS -o /dev/null -w '%{http_code} %{url_effective}\n' https://loopedup.app/assets/og.png
-curl -sS -o /dev/null -w '%{http_code} %{url_effective}\n' https://loopedup.app/404
+curl -sS -o /dev/null -w '%{http_code} %{url_effective}\n' https://loopedup.app/this-page-does-not-exist
 Full DNS, email and regression check: bash tools/verify_loopedup.sh
 EOF

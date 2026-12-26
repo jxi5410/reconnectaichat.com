@@ -29,7 +29,12 @@ dns() {
 # http <expected code> <url> [expected redirect target]
 http() {
   local want="$1" url="$2" target="${3:-}" out code location
-  out="$(curl -sS -o /dev/null --max-time 15 -w '%{http_code} %{redirect_url}' "$url" 2>/dev/null)" || out="000 "
+  local host ip pin=()
+  # Resolve through $RESOLVER as well, so a stale local negative cache cannot fail the check.
+  host="${url#https://}"; host="${host%%/*}"
+  ip="$(dig +short +time=5 +tries=2 "@$RESOLVER" A "$host" 2>/dev/null | grep -E '^[0-9.]+$' | head -n 1)"
+  [ -n "$ip" ] && pin=(--resolve "$host:443:$ip")
+  out="$(curl -sS -o /dev/null --max-time 15 "${pin[@]}" -w '%{http_code} %{redirect_url}' "$url" 2>/dev/null)" || out="000 "
   code="${out%% *}"
   location="${out#* }"
   if [ "$code" != "$want" ]; then
@@ -46,15 +51,19 @@ dns NS  "$DOMAIN"                          "Cloudflare nameservers"      'ns\.cl
 dns MX  "$DOMAIN"                          "Cloudflare Email Routing"    'route[0-9]+\.mx\.cloudflare\.net'
 dns TXT "$DOMAIN"                          "SPF"                         'v=spf1 .*include:_spf\.mx\.cloudflare\.net'
 dns TXT "_dmarc.$DOMAIN"                   "DMARC"                       'v=DMARC1'
-dns TXT "resend._domainkey.send.$DOMAIN"   "Resend DKIM"                 'p=[A-Za-z0-9+/]'
-dns MX  "send.$DOMAIN"                     "Resend return-path"          'feedback-smtp\..*amazonses\.com'
-dns TXT "send.$DOMAIN"                     "Resend SPF"                  'v=spf1 .*include:amazonses\.com'
+dns TXT "cf2024-1._domainkey.$DOMAIN"       "Email Routing DKIM"          'v=DKIM1'
+# Resend (Forge, eu-west-1): DKIM on the root domain, return path and SPF through CNAMEs.
+dns TXT "resend._domainkey.$DOMAIN"        "Resend DKIM"                 'p=[A-Za-z0-9+/]'
+dns CNAME "send.$DOMAIN"                   "Resend return path"          '^send\.forge\.rmta\.net\.?$'
+dns CNAME "rsend.$DOMAIN"                  "Resend SPF"                  '^rsend-euw1\.forge\.rmta\.net\.?$'
 
 echo "== loopedup.app over HTTPS"
 for path in / /privacy/ /terms/ /support/ /assets/og.png; do
   http 200 "https://$DOMAIN$path"
 done
+http 404 "https://$DOMAIN/this-page-does-not-exist"
 http 301 "https://www.$DOMAIN/" "https://$DOMAIN/"
+http 301 "https://www.$DOMAIN/privacy/?q=1" "https://$DOMAIN/privacy/?q=1"
 
 echo "== reconnectaichat.com regression (must be unchanged)"
 for url in https://reconnectaichat.com/ https://reconnectaichat.com/privacy/ https://reconnectaichat.com/terms/ \
