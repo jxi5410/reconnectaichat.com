@@ -139,6 +139,12 @@ class GateTests(unittest.TestCase):
         page.write_text(original.replace("</body>", "<p>A TODO remains.</p></body>"))
         self.assertTrue(any("draft marker" in failure for failure in check_site(self.site)))
 
+    def test_email_off_comments_are_required(self):
+        for comment in ("<!--email_off-->", "<!--/email_off-->"):
+            with self.subTest(comment=comment):
+                self.index.write_text(self.original.replace(comment, ""))
+                self.assertTrue(any("email_off" in failure for failure in check_site(self.site)))
+
     def test_size_limit(self):
         self.index.write_text(self.original + " " * (12 * 1024))
         self.assertTrue(any("exceeds 12 KB" in failure for failure in check_site(self.site)))

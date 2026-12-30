@@ -121,8 +121,8 @@ addresses. The branch `jxi5410/loopedup-sole-site` changes them.
    also publishes to `reconnectaichat.com` through GitHub Pages: that is how Google sees the new policy, and
    also why this branch must not be merged while Google still reviews the old homepage.
 3. Deploy this branch to Cloudflare Pages and run `verify_loopedup.sh`.
-4. In the `loopedup.app` zone turn off Security > Settings > Email Address Obfuscation. While it is on,
-   Cloudflare replaces every email link with `[email protected]` and adds a script to pages that have none.
+4. Every page body is wrapped in `<!--email_off-->` comments (`tools/check.py` requires them), so Cloudflare's
+   Email Address Obfuscation leaves the email links readable without JavaScript. Keep them.
 5. Send a test message to `hello@loopedup.app` from outside and confirm that it arrives.
 6. App repository: change the canonicals in `server/app/templates/privacy/en.html` and `terms/en.html`,
    `oauth_client_metadata.py` and `granola_sync.py` (`client_uri`, terms and policy links), with their tests.

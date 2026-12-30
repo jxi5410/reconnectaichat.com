@@ -195,6 +195,11 @@ def check_site(site):
         for value in re.findall(r"url\(\s*['\"]?(.*?)['\"]?\s*\)", css, re.I):
             reference(path, value, resource=True)
 
+    # Cloudflare otherwise replaces email links with a script-decoded placeholder.
+    for path in documents:
+        if not re.search(r"<body>\s*<!--email_off-->.*<!--/email_off-->", path.read_text(), re.S):
+            fail(path, "body must be wrapped in Cloudflare email_off comments.")
+
     for path, doc in documents.items():
         hrefs = {attrs.get("href") for tag, attrs in doc.tags if tag == "a"}
         for legal in ("/privacy", "/terms", "/about"):
