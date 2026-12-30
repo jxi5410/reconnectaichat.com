@@ -1,6 +1,7 @@
-# reconnectaichat.com
+# loopedup.app
 
-The Reconnect website: one screen, system fonts, inline CSS, and no JavaScript,
+The Reconnect website, https://loopedup.app (Cloudflare Pages; `docs/cloudflare-loopedup-setup.md`,
+including Phase 5, the redirect from reconnectaichat.com): one screen, system fonts, inline CSS, and no JavaScript,
 analytics, web fonts, or external resource requests. Only `site/` is deployed.
 
 ## Preview
@@ -75,4 +76,4 @@ bigger update ships; the home page shows "Back on the App Store soon" instead of
 still allows `apps.apple.com` only for that listing's path, so the link can be restored.
 Repository visibility, Pages enablement, custom-domain settings, DNS, and HTTPS
 are separate owner/Claude go-live work. This work order does not change them.
-There is no `CNAME` file.
+`site/CNAME` stays until GitHub Pages is retired.

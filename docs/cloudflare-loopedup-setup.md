@@ -3,8 +3,7 @@
 The same stack as Agents Live: Cloudflare Pages serves `site/`, Cloudflare Email Routing receives
 `hello@loopedup.app`, and Resend sends as `loopedup.app` (return path `send.loopedup.app`).
 
-**`reconnectaichat.com` stays exactly as it is until items 398 (Google OAuth verification) and 464
-(WorkOS verification) clear.** Do not change its DNS, `.github/workflows/pages.yml`, `site/CNAME` or the
+**Until Phase 5 below, `reconnectaichat.com` stays exactly as it is.** Do not change its DNS, `.github/workflows/pages.yml`, `site/CNAME` or the
 privacy policy and terms text. GitHub Pages keeps serving it. `site/CNAME` does nothing on Cloudflare Pages
 and stays until Phase 5.
 
@@ -89,7 +88,8 @@ bash tools/verify_loopedup.sh
 Read-only. Checks the NS, MX, SPF, DMARC, Email Routing DKIM and Resend records through 1.1.1.1; HTTP 200
 on `/`, `/privacy/`, `/terms/`, `/support/` and `/assets/og.png`, 404 on a missing path; 301 from `www` to
 the apex (path and query kept); and that `reconnectaichat.com/`, `/privacy/`, `/terms/` and
-`api.reconnectaichat.com/healthz` still return 200. HTTP requests are pinned to addresses from 1.1.1.1.
+`api.reconnectaichat.com/healthz` still return 200 and its MX, SPF, DKIM, DNSSEC and API records are
+unchanged. After Phase 5 use `--after-redirect`. HTTP requests are pinned to addresses from 1.1.1.1.
 
 ## State on 26 December 2026
 
@@ -100,5 +100,71 @@ Verified (eu-west-1); tokens `LoopedUp Pages Deploy` (Cloudflare Pages Edit, thi
 `LoopedUp Sending` (Resend, sending only, `loopedup.app`) stored in the two mode-600 files. No test email
 has been sent.
 
-Note: the pages served on `loopedup.app` still carry `reconnectaichat.com` canonicals and contact
-addresses; changing them is later-phase work, after 398 and 464.
+Note: the pages deployed on 26 December still carry `reconnectaichat.com` canonicals and contact
+addresses. The branch `jxi5410/loopedup-sole-site` changes them.
+
+## Phase 5: loopedup.app is the only site (owner, 30 December 2026)
+
+`reconnectaichat.com/*` answers 301 to `https://loopedup.app/*`. Mail for `xj@reconnectaichat.com` and
+`api.reconnectaichat.com` do not change.
+
+### Before the redirect
+
+1. **Google (item 398).** Google does not allow the app's homepage to redirect to another domain, and wants
+   the privacy policy on the homepage's domain (https://support.google.com/cloud/answer/13807376). Changing
+   the homepage or privacy link on the consent screen starts brand verification again
+   (https://support.google.com/cloud/answer/15549049). So either wait for approval on
+   `reconnectaichat.com`, or first verify `loopedup.app` in Search Console, add it to the authorised domains,
+   change the consent-screen links to it and have Google accept them. Never redirect while the consent
+   screen names `reconnectaichat.com` and a review is open. Check WorkOS (item 464) the same way.
+2. The item 398 privacy text is live in the API and copied here with `tools/sync_legal.py`. A push to `main`
+   also publishes to `reconnectaichat.com` through GitHub Pages: that is how Google sees the new policy, and
+   also why this branch must not be merged while Google still reviews the old homepage.
+3. Deploy this branch to Cloudflare Pages and run `verify_loopedup.sh`.
+4. In the `loopedup.app` zone turn off Security > Settings > Email Address Obfuscation. While it is on,
+   Cloudflare replaces every email link with `[email protected]` and adds a script to pages that have none.
+5. Send a test message to `hello@loopedup.app` from outside and confirm that it arrives.
+6. App repository: change the canonicals in `server/app/templates/privacy/en.html` and `terms/en.html`,
+   `oauth_client_metadata.py` and `granola_sync.py` (`client_uri`, terms and policy links), with their tests.
+   App Store Connect: change the privacy, support and marketing URLs.
+
+### Redirect: Caddy on the London server (recommended)
+
+DNS stays at Spaceship, so MX, SPF, DKIM, the API record and DNSSEC are not involved. Spaceship signs the
+edited records itself; never edit the DS record.
+
+1. A day before, lower the TTL of the apex `A` records and the `www` CNAME to 60-300 seconds.
+2. Get a certificate for `reconnectaichat.com` and `www.reconnectaichat.com` before the DNS change with a
+   manual DNS-01 challenge (TXT `_acme-challenge` and `_acme-challenge.www` at Spaceship). Without it HTTPS
+   fails from the DNS change until Caddy has its own certificate.
+3. Back up `/opt/reconnect/caddy/Caddyfile`, add the block, run `caddy validate`, then `caddy reload` (not a
+   container restart; the same Caddy serves the API). The certificate paths must be visible in the container.
+
+   ```
+   reconnectaichat.com, www.reconnectaichat.com {
+       tls /path/to/fullchain.pem /path/to/privkey.pem
+       redir https://loopedup.app{uri} 301
+   }
+   ```
+
+   Test before DNS: `curl -sSI --resolve reconnectaichat.com:443:34.13.30.206 'https://reconnectaichat.com/privacy/?q=1'`.
+4. At Spaceship replace the four apex `A` records (`185.199.108-111.153`) with one, `34.13.30.206`, and the
+   `www` CNAME with `A 34.13.30.206`. Touch nothing else. Never put a CNAME at the apex: it would displace MX.
+5. Run `bash tools/verify_loopedup.sh --after-redirect`, then delete the `tls` line and the challenge TXT
+   records and reload, so that Caddy renews the certificate itself. Confirm the new certificate.
+6. Leave GitHub Pages serving for at least a week. Then remove its custom domain, `site/CNAME` and
+   `.github/workflows/pages.yml`. Keep the domain registered and redirecting for as long as mail uses it.
+
+Rollback: restore the four `A` records and the `www` CNAME. Browsers can keep a 301 they already saw.
+
+### Alternatives
+
+- **Spaceship URL redirect:** offers 301 with HTTPS and needs no server, but it is not confirmed that it keeps
+  the path and query or serves the apex without a certificate gap. Test on a spare name first.
+- **Cloudflare redirect rule:** needs the whole zone moved to Cloudflare. With DNSSEC on, changing the
+  nameservers before the DS record is removed and expired breaks mail and the API as well as the site.
+  Not worth it for a redirect.
+- **GitHub Pages:** cannot answer a 301 to another domain for every path.
+
+The token in `cloudflare-pages.env` has no zone access (checked 30 December 2026: active, reads the
+Pages project, sees no zones). It can deploy the site and cannot edit DNS.

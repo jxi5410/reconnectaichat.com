@@ -86,7 +86,7 @@ class GateTests(unittest.TestCase):
         privacy = self.site / "privacy/index.html"
         text = privacy.read_text()
         cases = [
-            (text.replace("https://reconnectaichat.com/privacy", "https://reconnectaichat.com/"), "canonical"),
+            (text.replace("https://loopedup.app/privacy", "https://loopedup.app/"), "canonical"),
             (text.replace("<title>Reconnect Privacy Policy</title>", "<title>Reconnect</title>"), "title"),
             (text.replace("<h1>", "<h2>").replace("</h1>", "</h2>"), "h1"),
             (text.replace('<html lang="en">', "<html>"), "lang"),
@@ -106,6 +106,10 @@ class GateTests(unittest.TestCase):
             ('<a href="https://apps.apple.com/gb/app/other/id1">Other app</a>', "external URL"),
             ('<a href="https://testflight.apple.com/join/Example1">Beta</a>', "external URL"),
             ('<a href="mailto:jie@reconnectaichat.com">Mail</a>', "mailto"),
+            ('<a href="mailto:hello@reconnectaichat.com">Mail</a>', "mailto"),
+            ('<a href="https://reconnectaichat.com/privacy">Old site</a>', "external URL"),
+            ('<p>Visit reconnectaichat.com</p>', "is retired"),
+            ('<p>hello@reconnectaichat.com</p>', "is retired"),
         ]:
             with self.subTest(reason=reason, addition=addition):
                 page.write_text(original.replace("</body>", addition + "</body>"))
@@ -117,6 +121,7 @@ class GateTests(unittest.TestCase):
         about = (self.site / "about/index.html").read_text()
         self.assertIn('Founder: <a href="https://www.linkedin.com/in/jiexi">Jie Xi</a>', about)
         self.assertIn("company number 17506546", about)
+        self.assertIn("RECONNECT.AI LTD is the parent company of Looped Up", about)
         self.assertIn('href="https://www.linkedin.com/in/jiexi"', self.original)
         self.assertNotIn('class="founder"', self.original)
 

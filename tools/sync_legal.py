@@ -3,10 +3,10 @@
 
 The policy and the terms have one source: `server/app/templates/privacy/en.html` and
 `server/app/templates/terms/en.html` in the app repository (jxi5410/Reconnect.AI). Their
-canonical address is this domain (https://reconnectaichat.com/privacy and /terms); the API
-pages carry rel=canonical to it. This script copies the text between <main> and </main> into
-this site's own page, keeping the site's head, ring header and footer, and fills the three
-placeholders with the production values.
+canonical address is this site (https://loopedup.app/privacy and /terms); the API pages'
+rel=canonical is set in the app repository and must be changed there to match. This script
+copies the text between <main> and </main> into this site's own page, keeping the site's head,
+ring header and footer, and fills the three placeholders with the production values.
 
     python3 tools/sync_legal.py /path/to/Reconnect.AI          # write both pages
     python3 tools/sync_legal.py /path/to/Reconnect.AI --check  # exit 1 if either differs

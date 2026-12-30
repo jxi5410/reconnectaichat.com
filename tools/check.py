@@ -9,17 +9,21 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+# The one public site. reconnectaichat.com remains only as the data-controller mailbox and the API host.
+SITE_HOST = "loopedup.app"
+SITE_URL = f"https://{SITE_HOST}"
+OLD_DOMAIN = re.compile(r"(?<!\bxj@)\b(?:www\.)?reconnectaichat\.com", re.I)
 # developers.google.com and ico.org.uk: the policy's Google Limited Use and complaint links.
-ALLOWED_HOSTS = {"apps.apple.com", "www.apple.com", "reconnectaichat.com", "www.linkedin.com",
+ALLOWED_HOSTS = {"apps.apple.com", "www.apple.com", SITE_HOST, "www.linkedin.com",
                  "developers.google.com", "ico.org.uk"}
-ALLOWED_MAILTO = {"mailto:hello@reconnectaichat.com", "mailto:xj@reconnectaichat.com"}
+ALLOWED_MAILTO = {"mailto:hello@loopedup.app", "mailto:xj@reconnectaichat.com"}
 # The policy and terms are the live API documents; their canonical address and title are fixed.
-LEGAL_PAGES = {"privacy/index.html": ("https://reconnectaichat.com/privacy", "Reconnect Privacy Policy"),
-               "terms/index.html": ("https://reconnectaichat.com/terms", "Reconnect Terms of Service"),
+LEGAL_PAGES = {"privacy/index.html": (f"{SITE_URL}/privacy", "Reconnect Privacy Policy"),
+               "terms/index.html": (f"{SITE_URL}/terms", "Reconnect Terms of Service"),
                # The App Store support URL (F11, 2 Dec 2026).
-               "support/index.html": ("https://reconnectaichat.com/support", "Reconnect Support"),
+               "support/index.html": (f"{SITE_URL}/support", "Reconnect Support"),
                # The founder and company page that startup programmes verify (7 Dec 2026).
-               "about/index.html": ("https://reconnectaichat.com/about", "About Reconnect")}
+               "about/index.html": (f"{SITE_URL}/about", "About Reconnect")}
 # LinkedIn is allowed only for the founder's public profile; the App Store only for Reconnect's listing
 # (live since 4 Dec 2026).
 APP_STORE_URL = "https://apps.apple.com/gb/app/reconnect-conversational-ai/id6801154345"
@@ -109,6 +113,8 @@ def check_site(site):
             fail(path, "PENDING placeholder must be replaced before deployment.")
         if re.search(r"\b(?:lorem|TODO|FIXME)\b", decoded, re.I):
             fail(path, "draft marker (lorem, TODO or FIXME).")
+        if path.name != "CNAME" and OLD_DOMAIN.search(decoded):
+            fail(path, "reconnectaichat.com is retired; only xj@reconnectaichat.com may appear.")
         if re.search(r"<\s*script", decoded, re.I):
             fail(path, "script tag is forbidden.")
         if re.search(r"javascript\s*:", decoded, re.I):
@@ -138,7 +144,7 @@ def check_site(site):
             if url.hostname in ALLOWED_PATHS and url.path.rstrip("/") not in ALLOWED_PATHS[url.hostname]:
                 fail(path, f"external URL is not allowed: {value}")
                 return
-            if url.hostname != "reconnectaichat.com":
+            if url.hostname != SITE_HOST:
                 if resource:
                     fail(path, f"external resource request is forbidden: {value}")
                 return
@@ -223,12 +229,12 @@ def check_site(site):
         doc = documents[index]
         expected = [
             ("meta", {"name": "description", "content": DESCRIPTION}),
-            ("link", {"rel": "canonical", "href": "https://reconnectaichat.com/"}),
+            ("link", {"rel": "canonical", "href": f"{SITE_URL}/"}),
             ("meta", {"property": "og:type", "content": "website"}),
             ("meta", {"property": "og:title", "content": "Reconnect"}),
             ("meta", {"property": "og:description", "content": DESCRIPTION}),
-            ("meta", {"property": "og:url", "content": "https://reconnectaichat.com/"}),
-            ("meta", {"property": "og:image", "content": "https://reconnectaichat.com/assets/og.png"}),
+            ("meta", {"property": "og:url", "content": f"{SITE_URL}/"}),
+            ("meta", {"property": "og:image", "content": f"{SITE_URL}/assets/og.png"}),
             ("meta", {"property": "og:image:width", "content": "1200"}),
             ("meta", {"property": "og:image:height", "content": "630"}),
             ("meta", {"property": "og:image:alt", "content": "The Reconnect ring and wordmark"}),
@@ -240,8 +246,10 @@ def check_site(site):
             ("link", {"rel": "icon", "type": "image/svg+xml", "href": "/assets/favicon.svg"}),
             ("meta", {"name": "viewport", "content": "width=device-width, initial-scale=1"}),
             ("meta", {"charset": "utf-8"}),
-            # Search Console ownership; removing it ends the domain verification Google OAuth relies on.
+            # Search Console ownership: reconnectaichat.com (Google OAuth verification, item 398, relies on it),
+            # then loopedup.app. Removing a tag ends that verification.
             ("meta", {"name": "google-site-verification", "content": "iGbHJ30YaLKHouEmRjTGnDFLnMZvKVNwsRREXrAQqxY"}),
+            ("meta", {"name": "google-site-verification", "content": "KT5_6-qoMSLI0zd91hgzDfHKRKiCH-EGvWMYZ58etN0"}),
         ] + [("link", {"rel": "icon", "type": "image/png", "sizes": f"{size}x{size}",
                        "href": f"/assets/favicon-{size}.png"}) for size in (32, 192, 512)]
         for tag, attrs in expected:

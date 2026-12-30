@@ -3,8 +3,16 @@
 # (item 504), plus a zero-regression check on reconnectaichat.com. Makes DNS queries and HTTP GET/HEAD
 # requests only; changes nothing. Exits 1 if any check fails.
 #
-#   bash tools/verify_loopedup.sh
+#   bash tools/verify_loopedup.sh                   # reconnectaichat.com still serves its own pages
+#   bash tools/verify_loopedup.sh --after-redirect  # reconnectaichat.com answers 301 to loopedup.app
 set -uo pipefail
+
+AFTER_REDIRECT=0
+case "${1:-}" in
+  "") ;;
+  --after-redirect) AFTER_REDIRECT=1 ;;
+  *) echo "error: unknown argument: $1" >&2; exit 2 ;;
+esac
 
 RESOLVER="${RESOLVER:-1.1.1.1}"
 DOMAIN="loopedup.app"
@@ -65,11 +73,27 @@ http 404 "https://$DOMAIN/this-page-does-not-exist"
 http 301 "https://www.$DOMAIN/" "https://$DOMAIN/"
 http 301 "https://www.$DOMAIN/privacy/?q=1" "https://$DOMAIN/privacy/?q=1"
 
-echo "== reconnectaichat.com regression (must be unchanged)"
-for url in https://reconnectaichat.com/ https://reconnectaichat.com/privacy/ https://reconnectaichat.com/terms/ \
-           https://api.reconnectaichat.com/healthz; do
-  http 200 "$url"
-done
+echo "== reconnectaichat.com mail and API (must never change)"
+dns MX  reconnectaichat.com                   "Google Workspace"            '^1 smtp\.google\.com\.$'
+dns TXT reconnectaichat.com                   "SPF"                         'v=spf1 include:_spf\.google\.com'
+dns TXT google._domainkey.reconnectaichat.com "Google DKIM"                 'v=DKIM1'
+dns DS  reconnectaichat.com                   "DNSSEC"                      '^41467 13 2 '
+dns A   api.reconnectaichat.com               "production API"              '^34\.13\.30\.206$'
+http 200 https://api.reconnectaichat.com/healthz
+
+if [ "$AFTER_REDIRECT" -eq 1 ]; then
+  echo "== reconnectaichat.com redirects to $DOMAIN"
+  for host in reconnectaichat.com www.reconnectaichat.com; do
+    for path in / /privacy/ "/support?q=1"; do
+      http 301 "https://$host$path" "https://$DOMAIN$path"
+    done
+  done
+else
+  echo "== reconnectaichat.com pages (before the redirect)"
+  for path in / /privacy/ /terms/; do
+    http 200 "https://reconnectaichat.com$path"
+  done
+fi
 
 echo
 if [ "$FAILURES" -eq 0 ]; then
