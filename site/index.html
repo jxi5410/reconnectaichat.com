@@ -2,152 +2,333 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reconnect</title>
-  <meta name="description" content="Reconnect watches quietly across your calendars, meeting notes and spoken thoughts, stepping in when follow-ups go cold, calendars clash or your week shifts.">
+  <meta name="description" content="RECONNECT.AI LTD — parent company of Agents Live, Looped Up, and SlowWire.">
   <link rel="canonical" href="https://reconnectaichat.com/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Reconnect">
   <meta property="og:title" content="Reconnect">
-  <meta property="og:description" content="Reconnect watches quietly across your calendars, meeting notes and spoken thoughts, stepping in when follow-ups go cold, calendars clash or your week shifts.">
+  <meta property="og:description" content="RECONNECT.AI LTD — parent company of Agents Live, Looped Up, and SlowWire.">
   <meta property="og:url" content="https://reconnectaichat.com/">
   <meta property="og:image" content="https://reconnectaichat.com/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Reconnect ring and wordmark">
+  <meta property="og:image:alt" content="Reconnect monochrome ring mark and wordmark">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:description" content="Reconnect watches quietly across your calendars, meeting notes and spoken thoughts, stepping in when follow-ups go cold, calendars clash or your week shifts.">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="twitter:title" content="Reconnect">
+  <meta name="twitter:description" content="RECONNECT.AI LTD — parent company of Agents Live, Looped Up, and SlowWire.">
+  <meta name="twitter:image" content="https://reconnectaichat.com/assets/og.png">
+  <meta name="theme-color" content="#0e0e0d">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="google-site-verification" content="iGbHJ30YaLKHouEmRjTGnDFLnMZvKVNwsRREXrAQqxY">
 <style>
   :root {
-    --page: #FFFFFF;
-    --ink: #0B0B0C;
-    --ink-2: #6B6B72;
-    --go: #12754A;
-    --font: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --page: #000000;
-      --ink: #F4F4F6;
-      --ink-2: #9A9AA2;
-      --go: #45D48B;
-      color-scheme: dark;
-    }
+    --bg: #0e0e0d;
+    --fg: #f2f0ea;
+    --muted: #9a978e;
+    --mark: #8c8a82;
+    --line: #2b2a27;
+    --ember: #55534e;
+    --hover: #1b1a18;
+    --font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color-scheme: dark;
   }
 
-  html, body { height: 100%; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { min-height: 100%; }
   body {
-    margin: 0;
-    background: var(--page);
-    color: var(--ink);
-    font-family: var(--font);
-    font-size: 18px;
-    line-height: 1.5;
+    background-color: var(--bg);
+    background-image: radial-gradient(circle, rgba(242, 240, 234, 0.08) 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: 10px 10px;
+    color: var(--fg);
+    font: 16px/1.5 var(--font);
     -webkit-font-smoothing: antialiased;
-  }
-
-  .page {
-    min-height: 100%;
     display: flex;
     flex-direction: column;
-    padding-block: 28px 24px;
-    padding-inline: clamp(20px, 5vw, 56px);
-    box-sizing: border-box;
+    min-height: 100dvh;
+  }
+  body.canvas-ready { background-image: none; }
+
+  #field {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
   }
 
-  /* The Two-way ring: an ink arc and a green arc (golden ratio), 40 px, beside the name. */
-  .mark { display: block; width: 40px; height: 40px; flex: none; }
-  .mark-ink { fill: var(--ink); }
-  .mark-go { fill: var(--go); }
-  .home {
-    display: inline-flex;
+  header, main, footer { position: relative; z-index: 1; }
+
+  header {
+    display: flex;
     align-items: center;
-    gap: 12px;
-    color: var(--ink);
-    font-size: 21px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    padding: 20px 24px;
+  }
+  .mark {
+    display: block;
+    width: 30px;
+    height: 30px;
+    color: var(--mark);
     text-decoration: none;
     border-radius: 6px;
+    transition: color 0.2s ease;
   }
-  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .mark:hover, .mark:focus-visible { color: var(--fg); }
+  .mark svg { display: block; width: 100%; height: 100%; }
 
   main {
     flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-block: 48px;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    text-align: center;
   }
-  .prose {
-    max-width: 34em;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .prose p { margin: 0; text-wrap: pretty; }
-  .prose p.lead { font-weight: 600; }
 
-  /* Reconnect is off sale on the App Store until a bigger update ships (18 Dec 2026). */
-  .soon {
-    margin: 40px 0 0;
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  h1 {
+    font-weight: 500;
+    font-size: clamp(40px, 8.5vw, 76px);
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+  h1 .l {
+    display: inline-block;
+    opacity: 0;
+    color: var(--ember);
+    animation:
+      rise 0.5s ease-out calc(var(--i) * 42ms) forwards,
+      cool 1.5s ease-out calc(260ms + var(--i) * 65ms) forwards;
+  }
+
+  .entity {
+    margin-top: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0;
+    animation: fade 0.9s ease 0.85s forwards;
+  }
+
+  .portals {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fade 0.9s ease 1.05s forwards;
+  }
+
+  .portal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    color: var(--fg);
+    text-decoration: none;
     font-size: 14px;
-    color: var(--ink-2);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 9px 22px;
+    background: rgba(14, 14, 13, 0.86);
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .portal:hover, .portal:focus-visible {
+    border-color: var(--fg);
+    background: var(--hover);
+    outline: none;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
   }
 
   footer {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 10px 28px;
-    font-size: 14px;
-    color: var(--ink-2);
+    align-items: center;
+    gap: 10px 24px;
+    padding: 20px 24px;
+    font-size: 12px;
+    color: var(--muted);
   }
-  footer nav { display: flex; flex-wrap: wrap; gap: 10px 24px; }
-  footer .company { flex-basis: 100%; margin: 0; }
-  footer a { color: inherit; text-decoration: none; }
-  footer a:hover, footer a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+  footer a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  footer a:hover, footer a:focus-visible {
+    color: var(--fg);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 
-  @media (max-width: 520px) {
-    body { font-size: 17px; }
-    main { padding-block: 36px; justify-content: flex-start; }
-    .soon { margin-top: 32px; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(0.28em); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes cool {
+    from { color: var(--ember); }
+    to { color: var(--fg); }
+  }
+  @keyframes fade {
+    to { opacity: 1; }
+  }
+
+  @media (max-width: 560px) {
+    .portals {
+      flex-direction: column;
+      width: min(260px, 100%);
+      margin-top: 36px;
+    }
+    .portal { width: 100%; min-height: 44px; }
+    footer {
+      justify-content: center;
+      text-align: center;
+    }
+    footer nav { justify-content: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    h1 .l, .entity, .portals {
+      animation: none;
+      opacity: 1;
+    }
+    h1 .l { color: var(--fg); }
+    .portal, .mark, footer a { transition: none; }
   }
 </style>
 </head>
 <body>
-<div class="page">
-  <header>
-    <a class="home" href="/" aria-label="Reconnect home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path class="mark-ink" d="M94.4160,72.9613A50,50 0 1 1 27.0387,5.5840L32.8955,18.8923A35.5,35.5 0 1 0 81.1077,67.1045Z"/><path class="mark-go" d="M32.7592,3.0665A50,50 0 0 1 96.9335,67.2408L83.6252,61.3839A35.5,35.5 0 0 0 38.6161,16.3748Z"/></svg><span>Reconnect</span></a>
-  </header>
+<canvas id="field" aria-hidden="true"></canvas>
+<header>
+  <a class="mark" href="/" aria-label="Reconnect home">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <path fill="currentColor" d="M94.4160,72.9613A50,50 0 1 1 27.0387,5.5840L32.8955,18.8923A35.5,35.5 0 1 0 81.1077,67.1045Z"/>
+      <path fill="currentColor" opacity="0.48" d="M32.7592,3.0665A50,50 0 0 1 96.9335,67.2408L83.6252,61.3839A35.5,35.5 0 0 0 38.6161,16.3748Z"/>
+    </svg>
+  </a>
+</header>
 
-  <main>
-    <div class="prose">
-      <p class="lead">Reconnect watches quietly across your work and personal calendars, your meeting notes and your spoken thoughts, so nothing important slips through the cracks between them.</p>
-      <p>Connect multiple Google, Microsoft Outlook and iPhone calendars—or add a calendar from a photo when work blocks direct access—alongside Granola and Wispr Flow. Reconnect links follow-ups from your meetings and notes to your real schedule across accounts.</p>
-      <p>Most of the time it stays quiet. It steps in only when a follow-up goes cold, two calendars clash or your week shifts, and it changes an event or sends a message only after you confirm it.</p>
-    </div>
-    <p class="soon">Back on the App Store soon</p>
-  </main>
-
-  <footer>
-    <p class="company">Reconnect is a product of RECONNECT.AI LTD, a company registered in England and Wales, company number 17506546. Registered office: 5 Bramfield Road, London, England, SW11 6RA. Founder: <a href="https://www.linkedin.com/in/jiexi">Jie Xi</a>.</p>
-    <span>Copyright © 2026 Reconnect</span>
-    <nav aria-label="Legal">
-      <a href="/privacy">Privacy policy</a>
-      <a href="/terms">Terms of service</a>
-      <a href="/support">Support</a>
-      <a href="/about">About</a>
-      <a href="mailto:hello@reconnectaichat.com">hello@reconnectaichat.com</a>
+<main>
+  <div class="hero">
+    <h1 aria-label="Reconnect"><span aria-hidden="true"><span class="l" style="--i:0">R</span><span class="l" style="--i:1">e</span><span class="l" style="--i:2">c</span><span class="l" style="--i:3">o</span><span class="l" style="--i:4">n</span><span class="l" style="--i:5">n</span><span class="l" style="--i:6">e</span><span class="l" style="--i:7">c</span><span class="l" style="--i:8">t</span></span></h1>
+    <p class="entity">RECONNECT.AI LTD</p>
+    <nav class="portals" aria-label="Products">
+      <a class="portal" href="https://agentslive.app">Agents Live</a>
+      <a class="portal" href="https://loopedup.app">Looped Up</a>
+      <a class="portal" href="https://slowwire.ai">SlowWire</a>
     </nav>
-  </footer>
-</div>
+  </div>
+</main>
+
+<footer>
+  <span>&copy; 2027 RECONNECT.AI LTD</span>
+  <nav aria-label="Legal">
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms &amp; IP</a>
+    <a href="mailto:hello@reconnectaichat.com">hello@reconnectaichat.com</a>
+  </nav>
+</footer>
+
+<script>
+(function () {
+  var cv = document.getElementById("field");
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext("2d");
+  if (!ctx) return;
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var GAP = 20, R = 230, LEAN = 7, SWELL = 2.2, CORE = 36;
+  var w = 0, h = 0, running = false, t0 = performance.now();
+  var tgt = { x: -999, y: -999, on: 0 }, cur = { x: -999, y: -999, on: 0 };
+
+  document.body.classList.add("canvas-ready");
+
+  function resize() {
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    cv.width = Math.round(w * d);
+    cv.height = Math.round(h * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    if (still) draw(0);
+  }
+
+  function draw(t) {
+    cur.x += (tgt.x - cur.x) * 0.08;
+    cur.y += (tgt.y - cur.y) * 0.08;
+    cur.on += (tgt.on - cur.on) * 0.05;
+    ctx.clearRect(0, 0, w, h);
+    for (var yy = GAP / 2; yy < h; yy += GAP) {
+      for (var xx = GAP / 2; xx < w; xx += GAP) {
+        var ph = xx / 90 + yy / 140 - t * 0.9;
+        var v = 0.5 + 0.5 * Math.sin(ph);
+        var dx = xx - cur.x, dy = yy - cur.y, d = Math.sqrt(dx * dx + dy * dy);
+        var f = Math.max(0, 1 - d / R), near = cur.on * f * f * (3 - 2 * f);
+        var px = xx + SWELL * 0.6 * Math.cos(ph), py = yy + SWELL * Math.sin(ph);
+        var a = 0.05 + 0.16 * v * v + 0.36 * near;
+        var r = 1.2 + 0.45 * near;
+        var k = Math.min(1, d / CORE), push = LEAN * near * k * k * (3 - 2 * k);
+        if (push > 0 && d > 0) { px += (dx / d) * push; py += (dy / d) * push; }
+        ctx.fillStyle = "rgba(242,240,234," + Math.min(a, 0.85).toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(px, py, r, 0, 6.2832);
+        ctx.fill();
+      }
+    }
+  }
+
+  function loop(now) {
+    if (!running) return;
+    draw((now - t0) / 1000);
+    requestAnimationFrame(loop);
+  }
+
+  function start() {
+    if (running || still || document.hidden) return;
+    running = true;
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+  if (still) return;
+
+  window.addEventListener("pointermove", function (e) {
+    if (e.pointerType === "touch" && e.buttons === 0) return;
+    tgt.x = e.clientX; tgt.y = e.clientY; tgt.on = 1;
+    if (cur.on < 0.01) { cur.x = tgt.x; cur.y = tgt.y; }
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", function () { tgt.on = 0; });
+  window.addEventListener("blur", function () { tgt.on = 0; });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) running = false; else start();
+  });
+  start();
+})();
+</script>
 </body>
 </html>

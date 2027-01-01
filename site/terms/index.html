@@ -2,199 +2,203 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Reconnect Terms of Service</title>
-  <meta name="description" content="The Reconnect terms of service.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Service &amp; Intellectual Property — RECONNECT.AI LTD</title>
+  <meta name="description" content="Corporate terms of service and intellectual property notice for RECONNECT.AI LTD.">
   <link rel="canonical" href="https://reconnectaichat.com/terms">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0e0e0d">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   :root {
-    --page: #FFFFFF;
-    --ink: #0B0B0C;
-    --ink-2: #6B6B72;
-    --go: #12754A;
-    --font: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --page: #000000;
-      --ink: #F4F4F6;
-      --ink-2: #9A9AA2;
-      --go: #45D48B;
-      color-scheme: dark;
-    }
+    --bg: #0e0e0d;
+    --fg: #f2f0ea;
+    --muted: #9a978e;
+    --mark: #8c8a82;
+    --line: #2b2a27;
+    --hover: #1b1a18;
+    --font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color-scheme: dark;
   }
 
-  html, body { height: 100%; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { min-height: 100%; }
   body {
-    margin: 0;
-    background: var(--page);
-    color: var(--ink);
-    font-family: var(--font);
-    font-size: 18px;
-    line-height: 1.5;
+    background-color: var(--bg);
+    color: var(--fg);
+    font: 16px/1.65 var(--font);
     -webkit-font-smoothing: antialiased;
-  }
-
-  .page {
-    min-height: 100%;
     display: flex;
     flex-direction: column;
-    padding-block: 28px 24px;
-    padding-inline: clamp(20px, 5vw, 56px);
-    box-sizing: border-box;
+    min-height: 100dvh;
   }
 
-  /* The Two-way ring: an ink arc and a green arc (golden ratio), 40 px, beside the name. */
-  .mark { display: block; width: 40px; height: 40px; flex: none; }
-  .mark-ink { fill: var(--ink); }
-  .mark-go { fill: var(--go); }
-  .home {
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    color: var(--ink);
-    font-size: 21px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    gap: 11px;
+    color: var(--fg);
     text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
     border-radius: 6px;
   }
-  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .brand svg { display: block; width: 24px; height: 24px; color: var(--mark); flex: none; }
+  .pill {
+    color: var(--fg);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 14px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .pill:hover, .pill:focus-visible {
+    border-color: var(--fg);
+    background: var(--hover);
+    outline: none;
+  }
+  a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 
   main {
     flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-block: 48px;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
   }
-  .prose {
-    max-width: 34em;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
-  .prose p { margin: 0; text-wrap: pretty; }
-  .prose p.lead { font-weight: 600; }
-
-  .cta {
-    margin-top: 40px;
-    align-self: flex-start;
-    position: relative;
-    display: inline-block;
-    color: var(--ink);
-    font-weight: 600;
-    text-decoration: none;
-    padding-bottom: 6px;
+  h1 {
+    margin-top: 10px;
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
   }
-  .cta::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: 5px;
-    border-radius: 3px;
-    background: var(--ink);
-    transition: transform 240ms cubic-bezier(.34,1.45,.64,1);
-    transform-origin: left center;
+  .meta {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
   }
-  .cta:hover::after, .cta:focus-visible::after { transform: scaleY(1.6); }
-  .cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
-  @media (prefers-reduced-motion: reduce) { .cta::after { transition: none; } }
+  h2 {
+    margin-top: 44px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  p { margin-top: 14px; color: var(--fg); text-wrap: pretty; }
+  ul { margin-top: 14px; padding-left: 20px; }
+  li { margin-top: 10px; color: var(--fg); text-wrap: pretty; }
+  strong { font-weight: 500; }
+  article a {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: var(--muted);
+    text-underline-offset: 3px;
+  }
+  article a:hover, article a:focus-visible { text-decoration-color: var(--fg); }
 
   footer {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 10px 28px;
-    font-size: 14px;
-    color: var(--ink-2);
+    align-items: center;
+    gap: 10px 24px;
+    padding: 20px 24px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
   }
-  footer nav { display: flex; flex-wrap: wrap; gap: 10px 24px; }
-  footer .company { flex-basis: 100%; margin: 0; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 10px 20px; }
   footer a { color: inherit; text-decoration: none; }
-  footer a:hover, footer a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  footer a:hover, footer a:focus-visible { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
 
-  @media (max-width: 520px) {
-    body { font-size: 17px; }
-    main { padding-block: 36px; justify-content: flex-start; }
-    .cta { margin-top: 32px; }
-  }
-
-  /* Policy and terms pages: the text is the live document, set in the site's own look. */
-  main.doc { justify-content: flex-start; }
-  .legal { max-width: 38em; }
-  .legal h1 { font-size: 30px; line-height: 1.2; font-weight: 600; margin: 0 0 6px; }
-  .legal h2 { font-size: 20px; line-height: 1.3; font-weight: 600; margin: 40px 0 12px; }
-  .legal p { margin: 0 0 14px; text-wrap: pretty; }
-  .legal .meta { color: var(--ink-2); font-size: 15px; }
-  .legal ul { margin: 0 0 14px; padding-left: 22px; }
-  .legal li { margin: 8px 0; text-wrap: pretty; }
-  .legal dl { margin: 0 0 14px; }
-  .legal dt { font-weight: 600; margin-top: 18px; }
-  .legal dd { margin: 4px 0 0; text-wrap: pretty; }
-  .legal a { color: var(--ink); text-underline-offset: 3px; }
-  .legal .closing { margin-top: 40px; color: var(--ink-2); font-size: 15px; }
-  @media (max-width: 520px) {
-    .legal h1 { font-size: 26px; }
-    .legal h2 { margin-top: 32px; }
+  @media (max-width: 560px) {
+    main { padding: 44px 20px 64px; }
+    footer { justify-content: center; text-align: center; }
+    footer nav { justify-content: center; }
   }
 </style>
 </head>
 <body>
-<div class="page">
-  <header>
-    <a class="home" href="/" aria-label="Reconnect home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path class="mark-ink" d="M94.4160,72.9613A50,50 0 1 1 27.0387,5.5840L32.8955,18.8923A35.5,35.5 0 1 0 81.1077,67.1045Z"/><path class="mark-go" d="M32.7592,3.0665A50,50 0 0 1 96.9335,67.2408L83.6252,61.3839A35.5,35.5 0 0 0 38.6161,16.3748Z"/></svg><span>Reconnect</span></a>
-  </header>
+<header>
+  <a class="brand" href="/" aria-label="Reconnect home">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <path fill="currentColor" d="M94.4160,72.9613A50,50 0 1 1 27.0387,5.5840L32.8955,18.8923A35.5,35.5 0 1 0 81.1077,67.1045Z"/>
+      <path fill="currentColor" opacity="0.48" d="M32.7592,3.0665A50,50 0 0 1 96.9335,67.2408L83.6252,61.3839A35.5,35.5 0 0 0 38.6161,16.3748Z"/>
+    </svg>
+    <span>Reconnect</span>
+  </a>
+  <a class="pill" href="/">Home</a>
+</header>
 
-  <main class="doc">
-    <article class="legal">
-      <h1>Reconnect Terms of Service</h1>
-      <p class="meta">Last updated: 24 December 2026</p>
-      <h2>Using Reconnect</h2>
-      <p>These terms govern your use of Reconnect, operated by RECONNECT.AI LTD, a company registered in England and Wales with company number 17506546, registered office 5 Bramfield Road, London, England, SW11 6RA. Reconnect brings your calendars together with the meeting notes, spoken thoughts, work calendar photos and optional mail signals you choose to connect, helping you spot follow-ups, schedule clashes and week shifts, and carry out calendar moves you confirm. By using the service, you agree to these terms. If you use it for an organisation, you must have authority to do so. You must be able to enter a binding agreement under the laws that apply to you. Where parental or guardian permission is required, obtain it before using the service.</p>
-      <h2>Your account</h2>
-      <p>Keep your sign-in details and connected-service credentials secure. You are responsible for activity you authorise through your account. Tell us promptly if you believe someone has gained unauthorised access. Provide accurate account information and do not impersonate another person. Features, usage limits and availability may depend on your device and region.</p>
-      <h2>Connected content and permissions</h2>
-      <p>Before connecting accounts, importing notes or spoken thoughts, uploading calendar photos or sharing content involving other people, obtain the permissions and provide the notices required by applicable law and by your workplace or organisation. This includes the rights of meeting participants and owners of documents, calendars, messages and images. Do not use Reconnect for covert or unlawful surveillance.</p>
-      <h2>Your content and our processing</h2>
-      <p>You retain your rights in the content you provide. You grant us permission to host, copy, transmit and process that content only as needed to provide, secure and support the service and carry out your instructions. This includes using service providers for hosting, AI analysis, calendar-photo reading and storage. This permission does not transfer ownership of your content to us. You must have the right to provide the content and to permit this processing. Our <a href="/privacy">Privacy Policy</a> explains personal-data handling, retention and deletion.</p>
-      <h2>AI output and your decisions</h2>
-      <p>Extracted follow-ups, schedule-clash alerts, calendar-photo readings, suggested replies, after-meeting summaries and other automated output can be incomplete or incorrect. Check material details against the original source, especially names, dates, follow-ups and figures, before relying on or sharing output. Reconnect does not provide professional medical, legal or financial advice, and must not be used as an emergency service. You are responsible for decisions you make using output. Different users may receive similar output; we do not promise that output is unique or free of third-party rights.</p>
-      <h2>Imports and connected services</h2>
-      <p>Only connect accounts and import material you are entitled to access. Other services (such as Google, Microsoft, Apple, Granola, Wispr Flow, Superwhisper, Notion, Fathom, Fireflies and Otter) have their own terms, availability and access limits. Synced or imported material may not include every field from the source service, so keep a separate copy of source material you need. Connecting a Google or Microsoft account lets Reconnect read its calendar and, once you have given permission for email, its email. Reconnect's AI reads your email to find follow-ups only if you turn that on in the app. Direct calendar and mail connections are read-only. Reconnect never sends, changes or deletes your mail, and moves a calendar event only after you explicitly confirm it. You are responsible for what is sent or scheduled in your name. Disconnecting a source stops future syncing and removes stored credentials, calendar copies, and, within an hour, the email kept from that account, as described in our <a href="/privacy">Privacy Policy</a>. Notes and dictations already saved stay in your account until you delete your account.</p>
-      <h2>Price</h2>
-      <p>Reconnect is currently free. Fair-use limits on AI processing and connected-source syncing may apply and are shown in the app. If we offer paid plans in future, the price, billing period and what is included will be shown before you buy; App Store purchases are billed by Apple under the terms presented at purchase, and refunds are handled through Apple, subject to applicable consumer rights. We will not charge you for anything you have not agreed to buy.</p>
-      <h2>Responsible use</h2>
-      <p>Do not use the service to break the law, infringe others’ rights, distribute malicious software, harass people or obtain access to accounts or data without permission. Do not evade usage limits, disrupt the service or defeat its security controls. You may not copy or exploit our software or branding beyond the permissions granted by applicable licences or law. Report suspected security issues to the contact below without accessing or exposing other people’s data.</p>
-      <h2>Availability, changes and ending use</h2>
-      <p>We aim to keep Reconnect useful and reliable, but cannot promise uninterrupted availability or error-free processing. We may maintain or change features and providers. If a material change reduces a service you have paid for, we will provide notice and any remedy required by law. We may restrict access where reasonably necessary to address a serious breach, security risk or legal obligation. Where practical and lawful, we will explain the reason and give you an opportunity to resolve the issue. You may stop using Reconnect at any time and use available export and deletion controls. Contact us if you need help retrieving your content.</p>
-      <h2>Your legal rights and our responsibility</h2>
-      <p>Nothing in these terms excludes or limits rights or remedies that cannot lawfully be excluded, including applicable consumer guarantees, or liability for fraud, fraudulent misrepresentation, or death or personal injury caused by negligence. We remain responsible for providing the service with the care and skill required by applicable law. Subject to those rights, we are not responsible for losses that were not reasonably foreseeable when you agreed to these terms or that arise solely from your unlawful use or unauthorised changes. These terms do not require you to give up mandatory protections or the right to bring a claim in courts available to you under applicable law.</p>
-      <h2>App Store licence</h2>
-      <p>For the iOS app, Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard End User Licence Agreement</a> governs the software licence where applicable. These terms govern the Reconnect service and do not replace Apple’s purchase terms. Apple is not the provider of Reconnect’s syncing, storage or AI services.</p>
-      <h2>Updates and contact</h2>
-      <p>We may update these terms to reflect changes to the service or legal requirements. We will make the current version available here and provide appropriate notice of material changes before they take effect, except where an urgent legal or security reason requires otherwise. Changes do not retrospectively remove rights you already have. For questions, complaints or help resolving a dispute, contact RECONNECT.AI LTD at <a href="mailto:xj@reconnectaichat.com">xj@reconnectaichat.com</a>.</p>
-    </article>
-  </main>
+<main>
+  <article>
+    <p class="eyebrow">RECONNECT.AI LTD</p>
+    <h1>Terms of Service &amp; Intellectual Property</h1>
+    <p class="meta">Last updated 1 January 2027</p>
 
-  <footer>
-    <p class="company">Reconnect is a product of RECONNECT.AI LTD, a company registered in England and Wales, company number 17506546. Registered office: 5 Bramfield Road, London, England, SW11 6RA.</p>
-    <span>Copyright © 2026 Reconnect</span>
-    <nav aria-label="Legal">
-      <a href="/privacy">Privacy policy</a>
-      <a href="/terms">Terms of service</a>
-      <a href="/support">Support</a>
-      <a href="/about">About</a>
-      <a href="mailto:hello@reconnectaichat.com">hello@reconnectaichat.com</a>
-    </nav>
-  </footer>
-</div>
+    <h2>1. Corporate Operator &amp; Scope</h2>
+    <p>These terms govern access to this corporate website (<strong>reconnectaichat.com</strong>), operated by <strong>RECONNECT.AI LTD</strong>, a private company limited by shares registered in England and Wales (Company No. 17506546, incorporated 7 October 2026), with registered office at 5 Bramfield Road, London, England, SW11 6RA. By accessing this website, you agree to these terms.</p>
+
+    <h2>2. Corporate Umbrella &amp; Product-Specific Terms</h2>
+    <p>RECONNECT.AI LTD is the parent corporate entity and intellectual property holder for its software products:</p>
+    <ul>
+      <li><strong>Agents Live</strong> &mdash; <a href="https://agentslive.app">agentslive.app</a></li>
+      <li><strong>Looped Up</strong> &mdash; <a href="https://loopedup.app">loopedup.app</a></li>
+      <li><strong>SlowWire</strong> &mdash; <a href="https://slowwire.ai">slowwire.ai</a></li>
+    </ul>
+    <p>These terms apply solely to this corporate portal website. Use of Agents Live, Looped Up, SlowWire, or any other product or service offered by RECONNECT.AI LTD is governed exclusively by the separate terms of service, privacy policy, and product documentation published on that product&rsquo;s own website.</p>
+
+    <h2>3. Intellectual Property &amp; Copyright</h2>
+    <p>&copy; 2027 RECONNECT.AI LTD. All rights reserved.</p>
+    <p>All intellectual property rights in and to this website, and in the corporate and product brands, trade names, trademarks, logos, visual designs, software, source code, and documentation of RECONNECT.AI LTD &mdash; including <strong>Reconnect</strong>, <strong>RECONNECT.AI</strong>, <strong>Agents Live</strong>, <strong>Looped Up</strong>, and <strong>SlowWire</strong> &mdash; are owned by or licensed to RECONNECT.AI LTD unless explicitly stated otherwise.</p>
+    <p>Except as permitted by mandatory applicable law or with prior written consent from RECONNECT.AI LTD, you may not copy, reproduce, redistribute, modify, reverse-engineer, or exploit any software, brand mark, design, or content belonging to RECONNECT.AI LTD. No licence or right is granted by implication other than ordinary viewing of this website in a browser.</p>
+
+    <h2>4. Acceptable Use</h2>
+    <p>You must not use this website for any unlawful purpose, attempt to disrupt or impair its availability or security, or misrepresent any affiliation with or endorsement by RECONNECT.AI LTD or its products.</p>
+
+    <h2>5. Disclaimer &amp; Liability</h2>
+    <p>This website is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis for general corporate information. We do not guarantee uninterrupted availability or that informational content will remain unchanged.</p>
+    <p>Nothing in these terms excludes or limits liability that cannot lawfully be excluded or limited under the laws of England and Wales, including liability for fraud, fraudulent misrepresentation, or death or personal injury caused by negligence. Subject to that, RECONNECT.AI LTD is not liable for indirect or unforeseeable losses arising from access to or use of this informational website.</p>
+
+    <h2>6. Governing Law &amp; Jurisdiction</h2>
+    <p>These terms and any dispute or claim arising out of or in connection with them are governed by and construed in accordance with the laws of England and Wales, and the courts of England and Wales have jurisdiction.</p>
+
+    <h2>7. Privacy &amp; Contact</h2>
+    <p>See our <a href="/privacy">Privacy Policy</a> for information about how this corporate website handles data. For corporate, legal, or intellectual property enquiries, write to RECONNECT.AI LTD, 5 Bramfield Road, London, England, SW11 6RA, or email <a href="mailto:hello@reconnectaichat.com">hello@reconnectaichat.com</a>.</p>
+  </article>
+</main>
+
+<footer>
+  <span>&copy; 2027 RECONNECT.AI LTD &middot; Company No. 17506546 (England and Wales)</span>
+  <nav aria-label="Legal">
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms &amp; IP</a>
+    <a href="mailto:hello@reconnectaichat.com">hello@reconnectaichat.com</a>
+  </nav>
+</footer>
 </body>
 </html>

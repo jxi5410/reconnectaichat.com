@@ -2,269 +2,203 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Reconnect Privacy Policy</title>
-  <meta name="description" content="The Reconnect privacy policy.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — RECONNECT.AI LTD</title>
+  <meta name="description" content="Corporate privacy policy for RECONNECT.AI LTD and its corporate website.">
   <link rel="canonical" href="https://reconnectaichat.com/privacy">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0e0e0d">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   :root {
-    --page: #FFFFFF;
-    --ink: #0B0B0C;
-    --ink-2: #6B6B72;
-    --go: #12754A;
-    --font: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --page: #000000;
-      --ink: #F4F4F6;
-      --ink-2: #9A9AA2;
-      --go: #45D48B;
-      color-scheme: dark;
-    }
+    --bg: #0e0e0d;
+    --fg: #f2f0ea;
+    --muted: #9a978e;
+    --mark: #8c8a82;
+    --line: #2b2a27;
+    --hover: #1b1a18;
+    --font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color-scheme: dark;
   }
 
-  html, body { height: 100%; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { min-height: 100%; }
   body {
-    margin: 0;
-    background: var(--page);
-    color: var(--ink);
-    font-family: var(--font);
-    font-size: 18px;
-    line-height: 1.5;
+    background-color: var(--bg);
+    color: var(--fg);
+    font: 16px/1.65 var(--font);
     -webkit-font-smoothing: antialiased;
-  }
-
-  .page {
-    min-height: 100%;
     display: flex;
     flex-direction: column;
-    padding-block: 28px 24px;
-    padding-inline: clamp(20px, 5vw, 56px);
-    box-sizing: border-box;
+    min-height: 100dvh;
   }
 
-  /* The Two-way ring: an ink arc and a green arc (golden ratio), 40 px, beside the name. */
-  .mark { display: block; width: 40px; height: 40px; flex: none; }
-  .mark-ink { fill: var(--ink); }
-  .mark-go { fill: var(--go); }
-  .home {
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    color: var(--ink);
-    font-size: 21px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    gap: 11px;
+    color: var(--fg);
     text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
     border-radius: 6px;
   }
-  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .brand svg { display: block; width: 24px; height: 24px; color: var(--mark); flex: none; }
+  .pill {
+    color: var(--fg);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 14px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .pill:hover, .pill:focus-visible {
+    border-color: var(--fg);
+    background: var(--hover);
+    outline: none;
+  }
+  a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 
   main {
     flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-block: 48px;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
   }
-  .prose {
-    max-width: 34em;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
-  .prose p { margin: 0; text-wrap: pretty; }
-  .prose p.lead { font-weight: 600; }
-
-  .cta {
-    margin-top: 40px;
-    align-self: flex-start;
-    position: relative;
-    display: inline-block;
-    color: var(--ink);
-    font-weight: 600;
-    text-decoration: none;
-    padding-bottom: 6px;
+  h1 {
+    margin-top: 10px;
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
   }
-  .cta::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: 5px;
-    border-radius: 3px;
-    background: var(--ink);
-    transition: transform 240ms cubic-bezier(.34,1.45,.64,1);
-    transform-origin: left center;
+  .meta {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
   }
-  .cta:hover::after, .cta:focus-visible::after { transform: scaleY(1.6); }
-  .cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
-  @media (prefers-reduced-motion: reduce) { .cta::after { transition: none; } }
+  h2 {
+    margin-top: 44px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  p { margin-top: 14px; color: var(--fg); text-wrap: pretty; }
+  ul { margin-top: 14px; padding-left: 20px; }
+  li { margin-top: 10px; color: var(--fg); text-wrap: pretty; }
+  strong { font-weight: 500; }
+  article a {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: var(--muted);
+    text-underline-offset: 3px;
+  }
+  article a:hover, article a:focus-visible { text-decoration-color: var(--fg); }
 
   footer {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 10px 28px;
-    font-size: 14px;
-    color: var(--ink-2);
+    align-items: center;
+    gap: 10px 24px;
+    padding: 20px 24px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
   }
-  footer nav { display: flex; flex-wrap: wrap; gap: 10px 24px; }
-  footer .company { flex-basis: 100%; margin: 0; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 10px 20px; }
   footer a { color: inherit; text-decoration: none; }
-  footer a:hover, footer a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  footer a:hover, footer a:focus-visible { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
 
-  @media (max-width: 520px) {
-    body { font-size: 17px; }
-    main { padding-block: 36px; justify-content: flex-start; }
-    .cta { margin-top: 32px; }
-  }
-
-  /* Policy and terms pages: the text is the live document, set in the site's own look. */
-  main.doc { justify-content: flex-start; }
-  .legal { max-width: 38em; }
-  .legal h1 { font-size: 30px; line-height: 1.2; font-weight: 600; margin: 0 0 6px; }
-  .legal h2 { font-size: 20px; line-height: 1.3; font-weight: 600; margin: 40px 0 12px; }
-  .legal p { margin: 0 0 14px; text-wrap: pretty; }
-  .legal .meta { color: var(--ink-2); font-size: 15px; }
-  .legal ul { margin: 0 0 14px; padding-left: 22px; }
-  .legal li { margin: 8px 0; text-wrap: pretty; }
-  .legal dl { margin: 0 0 14px; }
-  .legal dt { font-weight: 600; margin-top: 18px; }
-  .legal dd { margin: 4px 0 0; text-wrap: pretty; }
-  .legal a { color: var(--ink); text-underline-offset: 3px; }
-  .legal .closing { margin-top: 40px; color: var(--ink-2); font-size: 15px; }
-  @media (max-width: 520px) {
-    .legal h1 { font-size: 26px; }
-    .legal h2 { margin-top: 32px; }
+  @media (max-width: 560px) {
+    main { padding: 44px 20px 64px; }
+    footer { justify-content: center; text-align: center; }
+    footer nav { justify-content: center; }
   }
 </style>
 </head>
 <body>
-<div class="page">
-  <header>
-    <a class="home" href="/" aria-label="Reconnect home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path class="mark-ink" d="M94.4160,72.9613A50,50 0 1 1 27.0387,5.5840L32.8955,18.8923A35.5,35.5 0 1 0 81.1077,67.1045Z"/><path class="mark-go" d="M32.7592,3.0665A50,50 0 0 1 96.9335,67.2408L83.6252,61.3839A35.5,35.5 0 0 0 38.6161,16.3748Z"/></svg><span>Reconnect</span></a>
-  </header>
+<header>
+  <a class="brand" href="/" aria-label="Reconnect home">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <path fill="currentColor" d="M94.4160,72.9613A50,50 0 1 1 27.0387,5.5840L32.8955,18.8923A35.5,35.5 0 1 0 81.1077,67.1045Z"/>
+      <path fill="currentColor" opacity="0.48" d="M32.7592,3.0665A50,50 0 0 1 96.9335,67.2408L83.6252,61.3839A35.5,35.5 0 0 0 38.6161,16.3748Z"/>
+    </svg>
+    <span>Reconnect</span>
+  </a>
+  <a class="pill" href="/">Home</a>
+</header>
 
-  <main class="doc">
-    <article class="legal">
-      <h1>Reconnect Privacy Policy</h1>
-      <p class="meta">Last updated 24 December 2026</p>
-      <p class="lede">Reconnect's Open Loops screen shows follow-ups you owe, things you are waiting on, schedule clashes and quiet shifts across your work and personal life. It finds them in the calendars, email, notes and dictations you choose to connect. This policy explains what information Reconnect uses, who helps us process it, and the choices you have.</p>
-      <h2>Who we are</h2>
-      <p>Reconnect is provided by RECONNECT.AI LTD, a company registered in England and Wales with company number 17506546. Registered office: 5 Bramfield Road, London, England, SW11 6RA. RECONNECT.AI LTD is the data controller for the personal information described on this page. For any privacy question or request, email <a href="mailto:xj@reconnectaichat.com">xj@reconnectaichat.com</a>.</p>
-      <h2>The short version</h2>
-      <ul>
-        <li>Your connected calendars, email, notes and dictations are used only to provide Reconnect. We do not sell your information or use it for advertising or tracking across other apps and websites.</li>
-        <li>To find follow-ups and quiet shifts and to read work calendar photos, Reconnect sends the relevant content to the AI providers named below. Each receives only what its job needs.</li>
-        <li>Cloud storage and AI processing can take place outside the United Kingdom. We do not claim that your data stays in the UK.</li>
-        <li>Connecting a Google or Microsoft account lets Reconnect read that account's email (Gmail or Outlook) as well as its calendar, once you have given permission for email. Disconnecting the account stops both. Mail access is read-only: Reconnect never sends, changes or deletes your mail. Calendars and notes work without mail access.</li>
-        <li>Reconnect moves a calendar event only after you confirm it, and it does not delete your calendar events.</li>
-        <li>You can disconnect any connection, export your data and delete your account in the app.</li>
-      </ul>
-      <h2>What we collect</h2>
-      <dl>
-        <dt>Account and preferences</dt>
-        <dd>Your sign-in identifier and email address, and the name you choose to save. We also keep your alert, quiet-hours and after-meeting summary preferences, whether each connection is work or personal, your connection settings, and the authorisation records needed to run your account.</dd>
-        <dt>Calendars</dt>
-        <dd>If you allow it, Reconnect reads the calendars on your iPhone, including accounts you have added to Apple Calendar: event titles, times, locations, notes and attendee names or contact identifiers. It keeps a copy of those events with your account so it can spot clashes and link your notes and follow-ups to meetings.</dd>
-        <dd>If you connect a Google or Microsoft calendar directly, Reconnect can keep it up to date while the app is closed. To do this, Reconnect asks Google or Microsoft for read-only permission to your calendars and keeps that permission on its servers, encrypted. Reconnect's servers then read the calendars you connected, and the list of your calendars, at least every fifteen minutes. They store a copy of those events with your account: titles, times, locations, notes, meeting links and attendee names and email addresses. Reconnect can't change or delete your events with this permission. Once you have given permission for email, Reconnect also reads that account's email, described under Email below.</dd>
-        <dd>When Reconnect finds a clash, it can suggest moving an event. It moves an event only after you confirm. It makes the change in a calendar on your iPhone or, if you allowed calendar editing for a Google, Microsoft or CalDAV calendar in an earlier version of the app, directly in that calendar from your iPhone; Undo moves it back. Reconnect does not delete your calendar events. Suggested replies for a clash are copied for you to send yourself; Reconnect does not send them.</dd>
-        <dd>When you disconnect a calendar account in Settings, Reconnect stops reading it, deletes the permission it kept and deletes the stored copy of that account's events. For a Google or Microsoft account, it also stops reading that account's email and deletes what it kept from it, as described under Email below. People Reconnect knows only from that account, from its calendar and its email together, are deleted too. Deleting your account does the same for every calendar and mailbox.</dd>
-        <dt>Work calendar photos</dt>
-        <dd>If you add a work calendar from a photo, screenshot or PDF, Apple Vision reads the text on your iPhone. Reconnect sends that text, with the position of each line on the page, to an AI provider to turn it into a list of events for you to review. The photo itself is not uploaded. The events you confirm are saved with your account.</dd>
-        <dt>Notes, meetings and dictations</dt>
-        <dd>You choose which of these to connect in Settings. Reconnect stores the notes, transcripts and dictations it receives with your account. They can contain information about other people; make sure you have permission to share them.</dd>
-        <dd>Granola: with Granola sign-in or a Granola API key, Reconnect fetches your meeting notes and available transcripts and keeps them in sync until you pause or disconnect Granola.</dd>
-        <dd>Wispr Flow and Superwhisper: you pair the Reconnect helper on your Mac with a code, and it sends your dictations to Reconnect.</dd>
-        <dd>Notion: with an integration token, Reconnect reads the pages you have shared with that integration.</dd>
-        <dd>Fathom, Fireflies and Otter: with an API key, Reconnect fetches your meeting notes and transcripts, and receives updates these services send when a meeting changes.</dd>
-        <dd>Apple Shortcuts, Voice Memos and Apple Notes: Reconnect receives only the text you send to it, for example with the Save a note in Reconnect shortcut.</dd>
-        <dd>Custom connector: if you add the address of a connector server you choose, Reconnect's servers read notes from that server.</dd>
-        <dd>Keys, tokens and sign-in permissions for these services are stored encrypted on Reconnect's servers.</dd>
-        <dt>Email (Gmail and Outlook)</dt>
-        <dd>Connecting a Google or Microsoft account lets Reconnect read that account's email as well as its calendar, once you have given Google or Microsoft permission for read-only access to that account's mail. Reconnect asks for that permission for the same account you connected; if you don't give it, or choose a different account, Reconnect reads only the calendar. Once permission is given, Reconnect's servers read your recent messages. For each thread they keep the subject, participants, dates and a short preview. For messages between you and other people they also keep the plain text, with quoted earlier replies removed, so Reconnect can find follow-ups and replies. One-time-code and password-reset messages are not stored at all. For automated and bulk messages, such as newsletters and notifications, only the thread details above are kept, not the message text. Attachments are not kept. Reconnect never sends, changes or deletes your mail. An AI provider reads this text only if you turn on Find follow-ups in email; see AI and search providers below.</dd>
-        <dd>When you disconnect an account or its mailbox, Reconnect stops reading that mailbox at once and removes from your account what it kept from it: the thread details, the message text, the search data made from them, and any other copy of that email's words, such as a quote in a follow-up. Follow-ups and replies Reconnect found only in that email are removed, with their reminders; for a reminder you had already acted on, snoozed or dismissed, Reconnect keeps only that you did, with none of the email's content, so it is not shown to you again. Ones it also found in another source, such as a meeting note, stay without that email. People Reconnect knows only from that account are removed, with their email addresses and how recently and often you were in touch. A person Reconnect also knows from another account, a meeting or a note stays, without the names, addresses and contact details it learned only from the disconnected account. Nothing learned from another source or belonging to another account is changed. All of this, and the access Reconnect kept for the mailbox, is deleted within an hour of the disconnect unless you choose Undo or connect the same account again within 15 minutes, which restores it; if it then cannot be restored, it is deleted within a day of the disconnect.</dd>
-        <dt>What Reconnect finds and your feedback</dt>
-        <dd>The follow-ups, waiting-on items, clashes and shifts Reconnect finds, the people and topics it links them to, your searches, and your feedback on each item (such as done, not now or dismiss), used to keep your Open Loops screen accurate and to avoid needless alerts.</dd>
-        <dt>AI assistants you connect</dt>
-        <dd>If you connect an AI assistant or app to Reconnect (Settings, Account &amp; privacy, Mac app connection), it can read the cards on your Open Loops screen, your follow-ups, people and search results with the permission you approve. It never receives your emails, anything written in them, or follow-ups Reconnect found in them. It can receive how long it has been since you were last in touch with someone, which can come from the dates of your emails. You can turn these connections off at any time.</dd>
-        <dt>Content from earlier versions</dt>
-        <dd>Earlier versions of Reconnect recorded conversations and offered Talk, Chat, Spaces and templates. Those features are no longer in the app, and the app does not record audio. Recordings, transcripts, notes and other content saved by earlier versions stay with your account until you delete your account, and you can export them. Some background processing from earlier versions still runs on that saved content.</dd>
-        <dt>Usage</dt>
-        <dd>Account-linked AI usage and processing costs, needed to apply usage limits, prevent abuse and operate the service. Reconnect is currently free. If paid plans are offered later, Apple handles payment and Reconnect does not receive your payment card details.</dd>
-        <dt>Diagnostics</dt>
-        <dd>App version and build, device model and operating system, error categories, performance and queue metrics, and request metadata. If you shake your iPhone to report a problem, we receive your description, the optional screenshot of the screen you were on and, if you include them, recent diagnostic logs from the app. A screenshot or description can include content you choose to send; check it before submitting. If you email us, we receive what you send.</dd>
-      </dl>
-      <h2>Google user data</h2>
-      <p>When you connect a Google account, Reconnect requests only the permissions the feature you turned on needs: signing you in; reading your calendar list and the events on the calendars you connect, including while the app is closed; and read-only access to your Gmail, which Google asks you to approve separately, as described above. Reconnect does not ask Google for permission to change your calendars or to send, change or delete your mail. If you allowed calendar editing in an earlier version of the app, that permission is kept on your iPhone until you remove it, and Reconnect uses it only to move an event you confirm. Information received from Google is used only to provide those features to you. It is not used for advertising and is not sold. Google Workspace APIs are not used to develop, improve or train generalised or non-personalised AI or machine-learning models, and Reconnect does not allow the AI providers it sends Google user data to do so. People do not read it, except with your permission, for security or abuse investigations, or where the law requires.</p>
-      <p>Reconnect's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
-      <p>You can remove Reconnect's access at any time in your Google Account under Security, third-party connections, or by disconnecting in Reconnect Settings. Microsoft accounts work the same way: Reconnect asks only for read-only access to your calendars and your mail, and you can remove it in your Microsoft account or in Reconnect Settings.</p>
-      <h2 id="who-we-work-with">AI and search providers</h2>
-      <p>Reconnect sends content to the providers needed for the features you use. These requests include prompts, model settings and technical request metadata. The providers today are:</p>
-      <ul>
-        <li><strong>Finding follow-ups:</strong> Anthropic (Claude) receives new notes, transcripts and dictations from your connections, with linked calendar details and the open items they might update, to find follow-ups, replies and changes. These requests can also include the names you go by in Reconnect and your time zone, so Claude can tell your own words from other people's and read dates correctly. Google Gemini receives the same request when Anthropic fails or gives no usable answer. Google Gemini also receives the opening of a transcript whose speakers are not named, to tell which voice is yours, and the follow-ups found in one meeting, to merge any said twice. Your email is read only if you turn on Find follow-ups in email, as described next.</li>
-        <li><strong>Reading email for follow-ups:</strong> If you turn on Find follow-ups in email, Anthropic (Claude) receives the text Reconnect keeps of the emails you send and receive, described under Email above, with the names you go by in Reconnect, your time zone and the open items they might update, to find follow-ups and replies. Emails you sent are read as your own words. No other AI provider receives your email or anything Reconnect found in it, and no AI assistant you connect receives your emails, anything written in them, or follow-ups found in them. Email that arrived before you turned it on is read too, but never sends you a notification. Turn it off any time in Settings, Calendars &amp; Email: Reconnect then stops reading your email at once and sends no more reminders about follow-ups found in it. Those follow-ups stay on your Open Loops screen, where you can mark them done or dismiss them, and are removed when you disconnect that account or delete your Reconnect account.</li>
-        <li><strong>Shifts across your weeks:</strong> Google Gemini receives your recent follow-ups and the notes behind them to spot patterns that change over several weeks. Anthropic (Claude) receives the same request when Google fails or gives no usable answer.</li>
-        <li><strong>Work calendar photos:</strong> Google Gemini receives the text Apple Vision read from your photo, not the photo itself, to list its events. Anthropic (Claude) receives the same request when Google is unavailable.</li>
-        <li><strong>Search and matching:</strong> Reconnect runs its own embedding service on its server in London, using Google's openly published EmbeddingGemma model. Text used for Open Loops matching and search is not sent to Google or another AI company for this.</li>
-      </ul>
-      <p>Suggested replies for clashes use fixed wording and are not written by an AI provider. While AI processing is off in Settings, Account &amp; privacy, Reconnect does not send your content to any of the AI providers above. It still syncs your connections, checks your calendars for clashes, and indexes new items on its own embedding service; new items wait and are analysed only after you turn AI processing back on.</p>
-      <p>We use these providers' business services under their data processing terms. Providers can retain requests and responses under their own applicable terms and account settings. We do not promise zero retention, a particular processing country or a universal no-training arrangement. If we add or change a provider, we update this page first.</p>
-      <h2>Storage, diagnostics and access</h2>
-      <p>Reconnect's API, database, background processing and embedding service run on a Google Cloud server in London, United Kingdom. Recordings and files saved by earlier versions of Reconnect are stored by Amazon Web Services in Amazon S3 in its EU (Stockholm) region, in a private bucket. Storage and processing can take place outside the United Kingdom.</p>
-      <p>Apple handles Sign in with Apple and push notifications. If you choose Google sign-in, Google handles authentication and returns account identity information. Invited people who have been given a sign-in code can use “Have a sign-in code?” instead. Reconnect does not read or upload your address book.</p>
-      <p>Reconnect's servers send scrubbed error reports to Sentry, tagged with the server release and environment, with code stack locations where available. Error reports exclude note text, email text, calendar event content, credentials, request bodies and account identity. The iPhone app does not currently send crash reports. Diagnostic logs use limited operational fields rather than account content or credentials. Service providers necessarily receive connection metadata, such as an IP address, when receiving a request.</p>
-      <p>Information travels to and between our services over encrypted connections, and the keys, tokens and permissions Reconnect keeps for your connections are encrypted on its servers. Authorised administrators can investigate accounts and operational errors. We use usage records, rate limits, feature switches and spend limits to operate the service and prevent abuse.</p>
-      <h2>Why we can use your information</h2>
-      <p>UK data protection law requires a lawful basis for each use:</p>
-      <ul>
-        <li><strong>Contract:</strong> to provide the service you asked for: your account, syncing your connections, finding follow-ups, clashes and shifts, search, export and deletion.</li>
-        <li><strong>Consent:</strong> for the optional connections and permissions you turn on, such as calendars and the email of the Google or Microsoft accounts you connect, finding follow-ups in your email, work calendar photos, Granola, Wispr Flow and the other note and dictation services, notifications, AI assistants you connect and calendar moves you confirm. You can withdraw consent at any time in iOS Settings or Reconnect Settings; this does not affect what was done before.</li>
-        <li><strong>Legitimate interests:</strong> to keep Reconnect secure, prevent abuse, fix errors and understand costs. We use only operational information for this, not the content of your connections, except when you send it to us.</li>
-        <li><strong>Legal obligation:</strong> where the law requires us to keep or disclose information.</li>
-      </ul>
-      <p>When you connect notes, dictations or email involving other people, you are responsible for having permission to share that information where required. Reconnect does not make decisions about you that have legal or similarly significant effects based only on automated processing.</p>
-      <h2>International transfers</h2>
-      <p>Some providers process information outside the UK, including in the United States and the European Union. Transfers to the EU rely on the UK's adequacy regulations. For other countries, we rely on safeguards in each provider's data processing terms: the UK International Data Transfer Agreement, the UK Addendum to the EU Standard Contractual Clauses, or, for a provider certified to it, the UK Extension to the EU-US Data Privacy Framework (the UK-US data bridge). Email us for details of the safeguard that applies to a provider.</p>
-      <h2>How long we keep information</h2>
-      <ul>
-        <li>Calendar copies, notes, transcripts, dictations, email text, the follow-ups, clashes and shifts Reconnect finds, and linked records stay in your account until you delete your account.</li>
-        <li>Disconnecting a calendar deletes its stored events. Disconnecting a Google or Microsoft account or its mailbox also stops reading its mail and, within an hour unless you choose Undo or connect it again within 15 minutes (within a day of the disconnect if it then cannot be restored), deletes the email Reconnect kept from it, with the follow-ups, replies and people Reconnect found only in that account. Disconnecting any other connection stops syncing and deletes the access Reconnect kept for it. Notes and dictations already saved stay in your account until you delete your account.</li>
-        <li>Events you confirm from a work calendar photo are kept until you remove them or delete your account.</li>
-        <li>Content saved by earlier versions of Reconnect stays until you delete your account.</li>
-        <li>Account-linked operational records and provider-held information have their own retention and deletion arrangements. We do not state a fixed backup or provider erasure period. Copies in backups may remain until backup expiry; deleting active data does not instantly erase backups or copies held by other recipients.</li>
-      </ul>
-      <h2>Your choices, export and deletion</h2>
-      <p>You can change optional permissions in iOS Settings, and disconnect calendars, email and other connections in Reconnect Settings. To export your data, go to Settings, Account &amp; privacy, Export my data. To delete your account, go to Settings, Account &amp; privacy, Delete account; you sign in once more to confirm. Account export includes the account's owned content and associated available files. Files already removed cannot be recovered by export. Export before deleting your account if you want a copy.</p>
-      <p>Account deletion deletes the keys, tokens and permissions Reconnect holds for your connections and removes account-owned database content. It does not sign you out of those services; you can also remove Reconnect's access in your Google, Microsoft or Granola account. Remaining stored files are placed in a durable deletion queue with a stated 24-hour deletion deadline. Failed deletions are retried. This deadline concerns active Reconnect storage, not copies retained independently by providers or backups.</p>
-      <p>You have the right to access, correct, delete, restrict or object to our use of your personal information, and to receive a portable copy of it, as applicable to you. Email <a href="mailto:xj@reconnectaichat.com">xj@reconnectaichat.com</a>; we reply within one month. You can also complain to the UK Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a> or to your local data protection authority.</p>
-      <h2>Children</h2>
-      <p>Reconnect is not directed at children under 16. If you believe a child has supplied personal information, contact us.</p>
-      <h2>Changes and contact</h2>
-      <p>We update this policy when our processing changes and change the date at the top. If a change is significant, we will tell you before it applies. For questions and data requests, email <a href="mailto:xj@reconnectaichat.com">xj@reconnectaichat.com</a>.</p>
-      <p class="closing">RECONNECT.AI LTD (company number 17506546) is the data controller for the personal information described on this page.</p>
-    </article>
-  </main>
+<main>
+  <article>
+    <p class="eyebrow">RECONNECT.AI LTD</p>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Last updated 1 January 2027</p>
 
-  <footer>
-    <p class="company">Reconnect is a product of RECONNECT.AI LTD, a company registered in England and Wales, company number 17506546. Registered office: 5 Bramfield Road, London, England, SW11 6RA.</p>
-    <span>Copyright © 2026 Reconnect</span>
-    <nav aria-label="Legal">
-      <a href="/privacy">Privacy policy</a>
-      <a href="/terms">Terms of service</a>
-      <a href="/support">Support</a>
-      <a href="/about">About</a>
-      <a href="mailto:hello@reconnectaichat.com">hello@reconnectaichat.com</a>
-    </nav>
-  </footer>
-</div>
+    <h2>1. Corporate Entity &amp; Scope</h2>
+    <p>This Privacy Policy applies to this corporate website (<strong>reconnectaichat.com</strong>) and direct corporate correspondence handled by <strong>RECONNECT.AI LTD</strong>, a private company limited by shares registered in England and Wales (Company No. 17506546, incorporated 7 October 2026), with registered office at 5 Bramfield Road, London, England, SW11 6RA.</p>
+    <p>RECONNECT.AI LTD is the parent corporate entity and intellectual property holder for its individual software products: <strong>Agents Live</strong>, <strong>Looped Up</strong>, and <strong>SlowWire</strong>.</p>
+
+    <h2>2. Product-Specific Privacy Policies</h2>
+    <p>Each product under RECONNECT.AI LTD operates its own website, service architecture, and data-handling practices. Product-specific privacy policies, account controls, connected-service and OAuth disclosures, data-retention terms, export tools, and deletion instructions are published on each individual product&rsquo;s own website:</p>
+    <ul>
+      <li><strong>Agents Live</strong> &mdash; <a href="https://agentslive.app">agentslive.app</a></li>
+      <li><strong>Looped Up</strong> &mdash; <a href="https://loopedup.app">loopedup.app</a></li>
+      <li><strong>SlowWire</strong> &mdash; <a href="https://slowwire.ai">slowwire.ai</a></li>
+    </ul>
+    <p>If you use any of those products, please refer to the privacy policy published on that product&rsquo;s website for the data practices governing that service.</p>
+
+    <h2>3. Data Practices on This Corporate Website</h2>
+    <p>This website is a static corporate portal. It does not offer user accounts, does not set tracking or advertising cookies, does not run third-party analytics or advertising scripts, and does not sell personal data.</p>
+    <ul>
+      <li><strong>Infrastructure and delivery metadata:</strong> Our static hosting and network providers necessarily process standard connection metadata (such as IP address, request path, timestamp, and browser user agent) to deliver pages securely and prevent abuse.</li>
+      <li><strong>Corporate email correspondence:</strong> If you contact <a href="mailto:hello@reconnectaichat.com">hello@reconnectaichat.com</a>, we receive your email address and the contents of your message and use them solely to respond to your enquiry or comply with applicable legal obligations.</li>
+    </ul>
+
+    <h2>4. Lawful Basis &amp; Retention</h2>
+    <p>Under UK data protection law (UK GDPR and the Data Protection Act 2018), RECONNECT.AI LTD is the data controller for corporate website operations and correspondence. We process limited technical and enquiry data under our legitimate interests in operating a secure corporate website and responding to communications, or where necessary to comply with a legal obligation. Corporate correspondence is kept only for as long as reasonably required to handle the enquiry or meet statutory record-keeping duties.</p>
+
+    <h2>5. Your Rights &amp; Contact</h2>
+    <p>Subject to applicable law, you have the right to request access to, correction of, or erasure of personal information you have provided to RECONNECT.AI LTD, as well as the right to restrict or object to processing. To exercise these rights or raise a privacy question, email <a href="mailto:hello@reconnectaichat.com">hello@reconnectaichat.com</a>.</p>
+    <p>You also have the right to lodge a complaint with the UK Information Commissioner&rsquo;s Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
+
+    <h2>6. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy to reflect corporate or legal changes. The current version is always published on this page with its updated date.</p>
+  </article>
+</main>
+
+<footer>
+  <span>&copy; 2027 RECONNECT.AI LTD &middot; Company No. 17506546 (England and Wales)</span>
+  <nav aria-label="Legal">
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms &amp; IP</a>
+    <a href="mailto:hello@reconnectaichat.com">hello@reconnectaichat.com</a>
+  </nav>
+</footer>
 </body>
 </html>
