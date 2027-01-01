@@ -36,11 +36,13 @@ has one inline stylesheet; keep their shared styles identical. Since 25 December
 header on every page (home, 404, about, support, privacy policy and terms) is the Two-way ring
 (an ink arc and a green arc, inline SVG, 40 px) beside the name; see `docs/update-2026-12-25.md`.
 
+- `docs/update-2027-01-01.md`: the RECONNECT.AI LTD company wording and contacts; the founder credit removed.
 - `docs/update-2026-12-25.md`: the Two-way ring logo, the name in the header, new icons and share image.
 - `docs/update-2026-12-07.md`: the quiet founder credit in the home footer and the `/about/` page; the App
   Store call to action.
 - `docs/update-2026-12-02.md`: the privacy policy and terms are generated from the app repository's server
-  templates with `python3 tools/sync_legal.py <app repo>` (`--check` before every deploy); the support page.
+  templates; the support page. Since 1 January 2027 `python3 tools/sync_legal.py` copies them from the live API
+  pages instead (`--check` before every deploy).
 - `docs/update-2026-10-27.md`: the privacy policy and terms pages (`site/privacy/`, `site/terms/`), copied from
   the production API; change both copies together. Superseded by the 2 December update.
 - `docs/update-2026-10-16.md`: the owner's choices for the current copy and look.

@@ -6,7 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from check import APP_STORE_URL, ROOT, check_site
+from check import APP_STORE_URL, COMPANY_TEXT, PRIVACY_PARTS, ROOT, check_site
+from sync_legal import article
 
 
 class GateTests(unittest.TestCase):
@@ -102,28 +103,57 @@ class GateTests(unittest.TestCase):
         for addition, reason in [
             ('<a href="https://konggu-api-production.up.railway.app/privacy">Old</a>', "external URL"),
             ('<a href="https://apple.com/">Apple</a>', "external URL"),
-            ('<a href="https://www.linkedin.com/in/someone-else">Profile</a>', "external URL"),
+            ('<a href="https://www.linkedin.com/company/example">Profile</a>', "external URL"),
             ('<a href="https://apps.apple.com/gb/app/other/id1">Other app</a>', "external URL"),
             ('<a href="https://testflight.apple.com/join/Example1">Beta</a>', "external URL"),
-            ('<a href="mailto:jie@reconnectaichat.com">Mail</a>', "mailto"),
-            ('<a href="mailto:hello@reconnectaichat.com">Mail</a>', "mailto"),
+            ('<a href="mailto:someone@reconnectaichat.com">Mail</a>', "mailto"),
+            ('<a href="mailto:xj@reconnectaichat.com">Mail</a>', "mailto"),
             ('<a href="https://reconnectaichat.com/privacy">Old site</a>', "external URL"),
-            ('<p>Visit reconnectaichat.com</p>', "is retired"),
-            ('<p>hello@reconnectaichat.com</p>', "is retired"),
+            ('<p>Visit reconnectaichat.com</p>', "is another site"),
+            ('<p>xj@reconnectaichat.com</p>', "is another site"),
         ]:
             with self.subTest(reason=reason, addition=addition):
                 page.write_text(original.replace("</body>", addition + "</body>"))
                 self.assertTrue(any(reason in failure for failure in check_site(self.site)))
-        page.write_text(original.replace("</body>", '<a href="mailto:xj@reconnectaichat.com">Mail</a></body>'))
+        page.write_text(original.replace("</body>", '<a href="mailto:hello@reconnectaichat.com">Mail</a></body>'))
         self.assertEqual(check_site(self.site), [])
 
-    def test_about_page_names_the_founder(self):
-        about = (self.site / "about/index.html").read_text()
-        self.assertIn('Founder: <a href="https://www.linkedin.com/in/jiexi">Jie Xi</a>', about)
-        self.assertIn("company number 17506546", about)
-        self.assertIn("RECONNECT.AI LTD is the parent company of Looped Up", about)
-        self.assertIn('href="https://www.linkedin.com/in/jiexi"', self.original)
-        self.assertNotIn('class="founder"', self.original)
+    def test_company_text_is_required_on_every_page(self):
+        pages = sorted(self.site.rglob("*.html"))
+        self.assertEqual(len(pages), 6)
+        for page in pages:
+            original = page.read_text()
+            for wanted in COMPANY_TEXT:
+                with self.subTest(page=page.parent.name or page.name, wanted=wanted):
+                    page.write_text(original.replace(wanted, "gone"))
+                    self.assertIn(f"company text is missing: {wanted}", "\n".join(check_site(self.site)))
+            page.write_text(original.replace("</body>", "<p>© 2026 RECONNECT.AI LTD</p></body>"))
+            self.assertIn("copyright line must read", "\n".join(check_site(self.site)))
+            page.write_text(original)
+
+    def test_personal_details_are_rejected_everywhere(self):
+        for page in [*sorted(self.site.rglob("*.html")), self.site / "robots.txt"]:
+            original = page.read_text()
+            for addition in ("xj@reconnectaichat.com", "XJ&#64;loopedup.app", "Jie Xi", "www.linkedin.com/in/jiexi"):
+                with self.subTest(page=page.name, addition=addition):
+                    page.write_text(original + addition)
+                    self.assertIn("personal mailbox, name or profile", "\n".join(check_site(self.site)))
+            page.write_text(original)
+
+    def test_google_oauth_disclosures_are_required(self):
+        privacy = self.site / "privacy/index.html"
+        original = privacy.read_text()
+        for part in PRIVACY_PARTS:
+            with self.subTest(part=part):
+                self.assertEqual(original.count(part), 1)
+                privacy.write_text(original.replace(part, ""))
+                self.assertIn("Google OAuth disclosure is missing", "\n".join(check_site(self.site)))
+
+    def test_sync_refuses_to_drop_text(self):
+        self.assertEqual(article("<main><h1>A</h1><p>B</p><footer>C</footer></main>"),
+                         '      <h1>A</h1>\n      <p>B</p>\n      <p class="closing">C</p>')
+        with self.assertRaises(SystemExit):
+            article("<main><p>B</p><div>Lost</div></main>")
 
     def test_home_says_the_app_is_back_soon(self):
         # Off sale on the App Store since 18 Dec 2026: a quiet line, no link.

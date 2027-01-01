@@ -9,25 +9,32 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-# The one public site. reconnectaichat.com remains only as the data-controller mailbox and the API host.
+# This site. reconnectaichat.com may appear only as the company, legal and privacy mailbox.
 SITE_HOST = "loopedup.app"
 SITE_URL = f"https://{SITE_HOST}"
-OLD_DOMAIN = re.compile(r"(?<!\bxj@)\b(?:www\.)?reconnectaichat\.com", re.I)
+OLD_DOMAIN = re.compile(r"(?<!\bhello@)\b(?:www\.)?reconnectaichat\.com", re.I)
 # developers.google.com and ico.org.uk: the policy's Google Limited Use and complaint links.
-ALLOWED_HOSTS = {"apps.apple.com", "www.apple.com", SITE_HOST, "www.linkedin.com",
+ALLOWED_HOSTS = {"apps.apple.com", "www.apple.com", SITE_HOST,
                  "developers.google.com", "ico.org.uk"}
-ALLOWED_MAILTO = {"mailto:hello@loopedup.app", "mailto:xj@reconnectaichat.com"}
+ALLOWED_MAILTO = {"mailto:hello@loopedup.app", "mailto:hello@reconnectaichat.com"}
+# The owner-confirmed company wording (1 Jan 2027), required in the text of every page.
+COPYRIGHT = "© 2027 RECONNECT.AI LTD"
+COMPANY_TEXT = (COPYRIGHT, "Looped Up is a product of RECONNECT.AI LTD", "17506546",
+                "5 Bramfield Road, London, England, SW11 6RA", "hello@loopedup.app", "hello@reconnectaichat.com")
+# No personal mailbox, name or profile on any public file.
+PERSONAL = re.compile(r"\bxj@|\bjie[\s._-]*xi\b|linkedin\.com", re.I)
+# Google OAuth verification relies on these parts of the privacy policy.
+PRIVACY_PARTS = ("<h2>Google user data</h2>", "<h2>Data protection and security</h2>", 'id="who-we-work-with"')
 # The policy and terms are the live API documents; their canonical address and title are fixed.
 LEGAL_PAGES = {"privacy/index.html": (f"{SITE_URL}/privacy", "Reconnect Privacy Policy"),
                "terms/index.html": (f"{SITE_URL}/terms", "Reconnect Terms of Service"),
                # The App Store support URL (F11, 2 Dec 2026).
                "support/index.html": (f"{SITE_URL}/support", "Reconnect Support"),
-               # The founder and company page that startup programmes verify (7 Dec 2026).
+               # The company page that startup programmes verify (7 Dec 2026).
                "about/index.html": (f"{SITE_URL}/about", "About Reconnect")}
-# LinkedIn is allowed only for the founder's public profile; the App Store only for Reconnect's listing
-# (live since 4 Dec 2026).
+# The App Store is allowed only for Reconnect's listing (live since 4 Dec 2026).
 APP_STORE_URL = "https://apps.apple.com/gb/app/reconnect-conversational-ai/id6801154345"
-ALLOWED_PATHS = {"www.linkedin.com": {"/in/jiexi"}, "apps.apple.com": {urlsplit(APP_STORE_URL).path}}
+ALLOWED_PATHS = {"apps.apple.com": {urlsplit(APP_STORE_URL).path}}
 DESCRIPTION = ("Reconnect watches quietly across your calendars, meeting notes and spoken thoughts, "
                "stepping in when follow-ups go cold, calendars clash or your week shifts.")
 CJK = re.compile("[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\ufe30-\ufe4f\uff66-\uff9f"
@@ -40,7 +47,7 @@ class Document(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.tags, self.head_tags, self.ids = [], [], set()
         self.in_head = self.in_title = self.in_style = False
-        self.title = self.css = ""
+        self.title = self.css = self.text = ""
         self.feed(source)
         self.close()
 
@@ -69,6 +76,8 @@ class Document(HTMLParser):
             self.title += data
         if self.in_style:
             self.css += data
+        if not (self.in_head or self.in_style):
+            self.text += data
 
 
 def check_site(site):
@@ -114,7 +123,9 @@ def check_site(site):
         if re.search(r"\b(?:lorem|TODO|FIXME)\b", decoded, re.I):
             fail(path, "draft marker (lorem, TODO or FIXME).")
         if path.name != "CNAME" and OLD_DOMAIN.search(decoded):
-            fail(path, "reconnectaichat.com is retired; only xj@reconnectaichat.com may appear.")
+            fail(path, "reconnectaichat.com is another site; only hello@reconnectaichat.com may appear.")
+        if PERSONAL.search(decoded):
+            fail(path, "personal mailbox, name or profile is forbidden.")
         if re.search(r"<\s*script", decoded, re.I):
             fail(path, "script tag is forbidden.")
         if re.search(r"javascript\s*:", decoded, re.I):
@@ -205,6 +216,20 @@ def check_site(site):
         for legal in ("/privacy", "/terms", "/about"):
             if legal not in hrefs:
                 fail(path, f"footer link to {legal} is missing.")
+
+    for path, doc in documents.items():
+        text = re.sub(r"\s+", " ", doc.text)
+        for wanted in COMPANY_TEXT:
+            if wanted not in text:
+                fail(path, f"company text is missing: {wanted}")
+        if text.count("©") != text.count(COPYRIGHT):
+            fail(path, f"copyright line must read: {COPYRIGHT}")
+
+    privacy = site / "privacy/index.html"
+    if privacy in documents:
+        for part in PRIVACY_PARTS:
+            if part not in privacy.read_text():
+                fail(privacy, f"Google OAuth disclosure is missing: {part}")
 
     for name, (canonical, title) in LEGAL_PAGES.items():
         page = site / name

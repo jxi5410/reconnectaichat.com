@@ -105,8 +105,11 @@ addresses. The branch `jxi5410/loopedup-sole-site` changes them.
 
 ## Phase 5: loopedup.app is the only site (owner, 30 December 2026)
 
-`reconnectaichat.com/*` answers 301 to `https://loopedup.app/*`. Mail for `xj@reconnectaichat.com` and
+`reconnectaichat.com/*` answers 301 to `https://loopedup.app/*`. Mail for `reconnectaichat.com` and
 `api.reconnectaichat.com` do not change.
+
+**On hold since 1 January 2027 (item 694):** `reconnectaichat.com` is now the company site of RECONNECT.AI LTD,
+served from `main`. Do not add the redirect or merge this branch into `main` without a new owner decision.
 
 ### Before the redirect
 

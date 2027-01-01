@@ -65,13 +65,35 @@ dns TXT "resend._domainkey.$DOMAIN"        "Resend DKIM"                 'p=[A-Z
 dns CNAME "send.$DOMAIN"                   "Resend return path"          '^send\.forge\.rmta\.net\.?$'
 dns CNAME "rsend.$DOMAIN"                  "Resend SPF"                  '^rsend-euw1\.forge\.rmta\.net\.?$'
 
+# content <url>: company wording present, no personal mailbox. Needs the current site/ to be deployed.
+content() {
+  local url="$1" body want missing=""
+  body="$(curl -sSL --max-time 15 "$url" 2>/dev/null)"
+  for want in "© 2027 RECONNECT.AI LTD" "Looped Up is a product of RECONNECT.AI LTD" "17506546" \
+    "5 Bramfield Road" "hello@loopedup.app" "hello@reconnectaichat.com"; do
+    grep -qF "$want" <<<"$body" || missing="$missing [$want]"
+  done
+  if [ -n "$missing" ]; then
+    fail "$url: missing$missing"
+  elif grep -qi 'xj@' <<<"$body"; then
+    fail "$url: personal mailbox present"
+  else
+    pass "$url: company wording"
+  fi
+}
+
 echo "== loopedup.app over HTTPS"
-for path in / /privacy/ /terms/ /support/ /assets/og.png; do
+for path in / /privacy/ /terms/ /support/ /about/ /assets/og.png; do
   http 200 "https://$DOMAIN$path"
 done
 http 404 "https://$DOMAIN/this-page-does-not-exist"
 http 301 "https://www.$DOMAIN/" "https://$DOMAIN/"
 http 301 "https://www.$DOMAIN/privacy/?q=1" "https://$DOMAIN/privacy/?q=1"
+
+echo "== loopedup.app company wording"
+for path in / /privacy/ /terms/ /support/ /about/ /this-page-does-not-exist; do
+  content "https://$DOMAIN$path"
+done
 
 echo "== reconnectaichat.com mail and API (must never change)"
 dns MX  reconnectaichat.com                   "Google Workspace"            '^1 smtp\.google\.com\.$'
